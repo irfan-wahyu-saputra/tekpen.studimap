@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kurikulum TP UNY — Irfan Wahyu</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#191919;--bg2:#252525;--bg3:#2C2C2C;
+  --border:#333333;--border2:#404040;
+  --text:#E8E6DF;--text2:#9A9890;--text3:#5A5955;
+  --accent:#E03E3E;--accent2:#A02828;
+  --red:#E03E3E;--green:#5a8a5a;--mid:#8a7a3a;
+  --tag-bg:#2A2A2A;--modal-bg:#161616;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7;min-height:100vh}
+
+/* HEADER */
+.site-header{border-bottom:1px solid var(--border);padding:3.5rem 3rem 2.5rem;position:relative}
+.site-header::after{content:'';position:absolute;bottom:-1px;left:3rem;width:48px;height:2px;background:var(--accent)}
+.header-eyebrow{font-size:10px;color:var(--text3);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.25rem}
+.header-eyebrow span{color:var(--accent2)}
+.header-title{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:400;line-height:1.15;color:var(--text);margin-bottom:.75rem;letter-spacing:-0.01em}
+.header-title em{font-style:italic;color:var(--text2)}
+.header-subtitle{font-family:'Libre Baskerville',serif;font-size:13px;font-style:italic;color:var(--text3);max-width:480px;line-height:1.8;margin-bottom:1.75rem}
+.philosophy-strip{display:flex;gap:1.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.phil-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);border-left:1.5px solid var(--accent2);padding-left:.6rem}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
+.stat-item{padding:1.25rem 2rem;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--accent);line-height:1;margin-bottom:.2rem}
+.stat-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3)}
+
+/* CONTROLS */
+.controls{padding:1.25rem 3rem;border-bottom:1px solid var(--border);display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.controls-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-right:.4rem}
+.filter-btn{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border:1px solid var(--border2);background:transparent;color:var(--text3);cursor:pointer;transition:all .2s}
+.filter-btn:hover{border-color:var(--accent2);color:var(--text2)}
+.filter-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(224,62,62,.06)}
+
+/* CONTENT */
+.content{padding:1.75rem 3rem}
+.sem-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--text3);padding:1.75rem 0 .75rem;display:flex;align-items:center;gap:1rem}
+.sem-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* CARD */
+.card{border:1px solid var(--border);background:var(--bg2);margin-bottom:1px;transition:border-color .2s}
+.card:hover{border-color:var(--border2)}
+.card.hidden{display:none}
+.card-header{display:grid;grid-template-columns:1fr auto;gap:2rem;padding:1.25rem 1.75rem .875rem;cursor:pointer;user-select:none}
+.card-header:hover .mk-name{color:var(--accent)}
+.mk-code{font-size:9px;letter-spacing:2px;color:var(--text3);margin-bottom:.35rem}
+.mk-name{font-family:'DM Serif Display',serif;font-size:1.2rem;font-weight:400;color:var(--text);line-height:1.25;transition:color .2s;margin-bottom:.6rem}
+.tags{display:flex;gap:.35rem;flex-wrap:wrap}
+.tag{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 7px;background:var(--tag-bg);border:1px solid var(--border);color:var(--text3)}
+.tag.fit-high{border-color:#5a8a5a;color:#7ab87a}
+.tag.fit-mid{border-color:#8a7a3a;color:#b89a3a}
+.tag.fit-low{border-color:#c45a3a;color:#c47a5a}
+.tag.cat-creative{border-color:#5a6a8a;color:#8aa0c8}
+.tag.cat-digital{border-color:#4a6a5a;color:#7ab09a}
+.tag.cat-riset{border-color:#6a5a8a;color:#9a8ac8}
+.stars-block{text-align:right;min-width:75px}
+.stars{font-size:11px;letter-spacing:2px;color:var(--text3);margin-bottom:.2rem}
+.stars .filled{color:var(--accent)}
+.sks-badge{font-size:8px;letter-spacing:1px;color:var(--text3);text-transform:uppercase}
+.toggle-icon{font-size:9px;color:var(--text3);margin-top:4px;text-align:right}
+
+/* CARD BODY */
+.card-body{display:none;border-top:1px solid var(--border);padding:1.25rem 1.75rem}
+.card-body.open{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem}
+.body-section{margin-bottom:1rem}
+.body-section:last-child{margin-bottom:0}
+.section-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--accent2);margin-bottom:.4rem}
+.section-text{font-size:12px;color:var(--text2);line-height:1.75}
+.verdict-block{grid-column:1/-1;border-left:2px solid var(--accent2);padding-left:1rem;margin-top:.4rem}
+.verdict-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--accent2);margin-bottom:.35rem}
+.verdict-text{font-family:'Libre Baskerville',serif;font-size:12px;font-style:italic;color:var(--text);line-height:1.8}
+
+/* TUGAS + DRIVE ROW */
+.action-row{grid-column:1/-1;margin-top:.875rem;padding-top:.875rem;border-top:1px solid var(--border);display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.action-label{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-right:.25rem;flex-shrink:0}
+.tugas-btn{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);cursor:pointer;transition:all .2s;white-space:nowrap}
+.tugas-btn:hover{background:rgba(224,62,62,.08);color:var(--accent);border-color:var(--accent)}
+.drive-btn{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border:1px solid var(--border2);background:transparent;color:var(--text3);cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;white-space:nowrap;margin-left:auto}
+.drive-btn:hover{border-color:#4a7a5a;color:#7ab09a}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;align-items:flex-start;justify-content:center;padding:3rem 1.5rem;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal{background:var(--modal-bg);border:1px solid var(--border2);max-width:660px;width:100%;position:relative;margin:auto}
+.modal-header{padding:1.5rem 1.75rem 1rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--modal-bg);z-index:1}
+.modal-mk-code{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:.25rem}
+.modal-mk-name{font-family:'DM Serif Display',serif;font-size:1.3rem;font-weight:400;color:var(--text);line-height:1.2;margin-bottom:.4rem}
+.modal-tugas-title{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.modal-close{position:absolute;top:1.25rem;right:1.5rem;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--text3);cursor:pointer;background:none;border:none;text-transform:uppercase;padding:4px 8px;transition:color .2s}
+.modal-close:hover{color:var(--text)}
+.modal-body{padding:1.5rem 1.75rem}
+.tugas-section{margin-bottom:1.75rem;padding-bottom:1.75rem;border-bottom:1px solid var(--border)}
+.tugas-section:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.tugas-num{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:.4rem}
+.tugas-name{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--accent);margin-bottom:.65rem;font-style:italic}
+.tugas-meta-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.875rem}
+.tugas-meta{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 7px;background:var(--tag-bg);border:1px solid var(--border);color:var(--text3)}
+.tugas-meta.type-esai{border-color:#5a6a8a;color:#8aa0c8}
+.tugas-meta.type-produksi{border-color:#4a6a5a;color:#7ab09a}
+.tugas-meta.type-proposal{border-color:#6a5a8a;color:#9a8ac8}
+.tugas-meta.type-analisis{border-color:#8a7a3a;color:#b89a3a}
+.tugas-meta.type-praktik{border-color:#5a8a5a;color:#7ab87a}
+.detail-label{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:.3rem;margin-top:.65rem}
+.detail-text{font-size:12px;color:var(--text2);line-height:1.75}
+.tugas-outline{margin-top:.65rem;padding-left:.875rem;border-left:1px solid var(--border)}
+.tugas-outline li{font-size:12px;color:var(--text2);line-height:1.8;list-style:none;position:relative;padding-left:.6rem}
+.tugas-outline li::before{content:'—';position:absolute;left:0;color:var(--text3);font-size:9px;top:3px}
+
+/* FOOTER */
+.footer-manifesto{border-top:1px solid var(--border);padding:2.5rem 3rem;margin-top:2.5rem}
+.manifesto-quote{font-family:'DM Serif Display',serif;font-size:clamp(1rem,2vw,1.4rem);font-style:italic;color:var(--text3);line-height:1.7;max-width:560px;margin-bottom:.75rem}
+.manifesto-attr{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text3)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card{animation:fadeUp .25s ease both}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2)}
+
+@media(max-width:768px){
+  .site-header{padding:2.5rem 1.5rem 2rem}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .controls,.content{padding:1rem 1.5rem}
+  .card-header{padding:1rem 1.25rem .75rem;gap:1rem}
+  .card-body.open{grid-template-columns:1fr}
+  .card-body{padding:1rem 1.25rem}
+  .verdict-block,.action-row{grid-column:1}
+  .modal-overlay{padding:1rem}
+  .modal-body{padding:1.25rem}
+}
+
+
+/* ── ANIMATION SYSTEM ─────────────────────────────────────── */
+
+/* Header sequence */
+.site-header .header-eyebrow { opacity:0; transform:translateY(16px); animation: revealUp 0.6s cubic-bezier(0.16,1,0.3,1) 0.1s forwards; }
+.site-header .header-title   { opacity:0; transform:translateY(20px); animation: revealUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.25s forwards; }
+.site-header .header-subtitle{ opacity:0; transform:translateY(16px); animation: revealUp 0.6s cubic-bezier(0.16,1,0.3,1) 0.42s forwards; }
+.site-header .philosophy-strip{ opacity:0; transform:translateY(12px); animation: revealUp 0.6s cubic-bezier(0.16,1,0.3,1) 0.58s forwards; }
+.site-header::after           { transform:scaleX(0); transform-origin:left; animation: lineGrow 0.7s cubic-bezier(0.16,1,0.3,1) 0.7s forwards; }
+
+/* Stats row stagger */
+.stat-item:nth-child(1){ opacity:0; animation: revealUp 0.5s cubic-bezier(0.16,1,0.3,1) 0.75s forwards; }
+.stat-item:nth-child(2){ opacity:0; animation: revealUp 0.5s cubic-bezier(0.16,1,0.3,1) 0.88s forwards; }
+.stat-item:nth-child(3){ opacity:0; animation: revealUp 0.5s cubic-bezier(0.16,1,0.3,1) 1.01s forwards; }
+.stat-item:nth-child(4){ opacity:0; animation: revealUp 0.5s cubic-bezier(0.16,1,0.3,1) 1.14s forwards; }
+
+/* Controls */
+.controls { opacity:0; animation: revealUp 0.5s cubic-bezier(0.16,1,0.3,1) 1.2s forwards; }
+
+/* Card entrance — override old fadeUp */
+.card {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: none !important; /* disable old, JS controls this */
+  transition: border-color 0.2s, opacity 0.45s cubic-bezier(0.16,1,0.3,1), transform 0.45s cubic-bezier(0.16,1,0.3,1);
+}
+.card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.card.hidden {
+  display: none !important;
+}
+
+/* Filter fade — cards re-entering after filter */
+.card.filter-enter {
+  animation: filterReveal 0.38s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* Smooth card body expand */
+.card-body {
+  display: none;
+  overflow: hidden;
+  opacity: 1;
+}
+.card-body.is-open {
+  display: grid;
+}
+
+/* Filter btn press */
+.filter-btn { transition: all 0.18s cubic-bezier(0.16,1,0.3,1); }
+.filter-btn:active { transform: scale(0.93); }
+
+/* Tugas/Drive btn hover lift */
+.tugas-btn, .drive-btn {
+  transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
+}
+.tugas-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(224,62,62,0.18); }
+.drive-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(90,160,154,0.15); }
+
+/* Modal */
+.modal-overlay { transition: opacity 0.25s ease; opacity: 0; }
+.modal-overlay.open { opacity: 1; }
+.modal { transform: translateY(28px) scale(0.97); transition: transform 0.38s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease; opacity: 0; }
+.modal-overlay.open .modal { transform: translateY(0) scale(1); opacity: 1; }
+
+/* Sem label reveal */
+.sem-label { opacity:0; animation: revealUp 0.4s cubic-bezier(0.16,1,0.3,1) 1.3s forwards; }
+
+/* Keyframes */
+@keyframes revealUp {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes lineGrow {
+  from { transform:scaleX(0); }
+  to   { transform:scaleX(1); }
+}
+@keyframes filterReveal {
+  from { opacity:0; transform:translateY(12px) scale(0.98); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* Stat number count-up shimmer */
+.stat-num { position:relative; }
+
+/* Footer */
+.footer-manifesto { opacity:0; }
+.footer-manifesto.visible { animation: revealUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-eyebrow">Teknologi Pendidikan &mdash; FIP UNY &middot; <span>Kurikulum MBKM 2022</span></div>
+  <h1 class="header-title">Pengetahuan tidak dituang.<br><em>Ia dibangun, diperjuangkan, dan dipilih.</em></h1>
+  <p class="header-subtitle">Sebuah peta kerja — bukan sekadar daftar matakuliah. Di sini tertera apa yang perlu dipahami, dikritisi, dan dihasilkan; termasuk keberpihakan terhadap pendidikan yang membebaskan.</p>
+  <div class="philosophy-strip">
+    <div class="phil-tag">Freire &mdash; Pembebasan</div>
+    <div class="phil-tag">Konstruktivisme &mdash; Pengetahuan Dibangun</div>
+    <div class="phil-tag">Eksistensialisme &mdash; Belajar Memberi Makna</div>
+  </div>
+</header>
+
+<div class="stats-row">
+  <div class="stat-item"><div class="stat-num">40+</div><div class="stat-label">MK Wajib Sem 1&ndash;5</div></div>
+  <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">High-fit INTJ</div></div>
+  <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">Perlu Prep Mental</div></div>
+  <div class="stat-item"><div class="stat-num">61</div><div class="stat-label">Folder GDrive Aktif</div></div>
+</div>
+
+<div class="controls">
+  <span class="controls-label">Filter &mdash;</span>
+  <button class="filter-btn active" onclick="filterCards('all',this)">Semua</button>
+  <button class="filter-btn" onclick="filterCards('1',this)">Sem 1</button>
+  <button class="filter-btn" onclick="filterCards('2',this)">Sem 2</button>
+  <button class="filter-btn" onclick="filterCards('3',this)">Sem 3</button>
+  <button class="filter-btn" onclick="filterCards('4',this)">Sem 4</button>
+  <button class="filter-btn" onclick="filterCards('5',this)">Sem 5</button>
+  <button class="filter-btn" onclick="filterCards('6',this)">Sem 6</button>
+  <button class="filter-btn" onclick="filterCards('high',this)">&#8593; High-fit</button>
+  <button class="filter-btn" onclick="filterCards('low',this)">&#9888; Perlu Prep</button>
+  <button class="filter-btn" onclick="filterCards('creative',this)">&#9672; Creative</button>
+  <button class="filter-btn" onclick="filterCards('digital',this)">&#9711; Digital</button>
+  <button class="filter-btn" onclick="filterCards('riset',this)">&#9685; Riset</button>
+</div>
+
+<div class="content" id="content"></div>
+
+<div class="footer-manifesto">
+  <p class="manifesto-quote">&ldquo;Pengetahuan yang tidak menantang kekuasaan hanyalah ornamen kelas.&rdquo;</p>
+  <div class="manifesto-attr">&mdash; Paulo Freire &middot; Pedagogy of the Oppressed</div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-mk-code" id="modal-code"></div>
+      <div class="modal-mk-name" id="modal-name"></div>
+      <div class="modal-tugas-title" id="modal-tugas-title"></div>
+      <button class="modal-close" onclick="closeModal()">&#10005; tutup</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const TUGAS={"PTP6201": [{"nama": "Esai Posisi: Apa itu Teknologi Pendidikan?", "type": "esai", "typeLabel": "Esai Konseptual", "bobot": "Individual · 1500–2000 kata", "konteks": "Tugas paling umum di MK ini — dosen minta mahasiswa ambil posisi tentang definisi TP dan domain AECT, lalu pertahankan dengan argumen.", "instruksi": "Tulis esai argumentatif yang menjawab: 'Apakah Teknologi Pendidikan adalah ilmu, profesi, atau gerakan?' Ambil satu posisi dan defend dengan minimal 5 referensi akademik.", "outline": ["Pendahuluan: rumusan posisi lo (satu paragraf tegas, bukan abstrak)", "Kajian domain AECT: desain, pengembangan, pemanfaatan, pengelolaan, evaluasi", "Argumen utama: tiga argumen yang masing-masing punya bukti dari literatur", "Counter-argument dan bantahan lo terhadapnya", "Kesimpulan: implikasi posisi lo terhadap praktik TP"]}, {"nama": "Matriks Komparasi: TP vs. Disiplin Ilmu Lain", "type": "analisis", "typeLabel": "Analisis Komparatif", "bobot": "Individual · Tabel + narasi 800 kata", "konteks": "Variasi tugas sem 1 — membandingkan TP dengan ilmu pendidikan dan psikologi pendidikan untuk menunjukkan batas epistemologis TP.", "instruksi": "Buat matriks komparasi TP, Ilmu Pendidikan, dan Psikologi Pendidikan dalam aspek: objek kajian, metodologi, output, orientasi praktis. Tambahkan narasi analitik 800 kata.", "outline": ["Matriks 3x4 dengan isi analitik di tiap sel, bukan sekadar kata kunci", "Narasi: keunikan epistemologis TP yang tidak dimiliki dua disiplin lainnya", "Narasi: area overlap dan potensi interdisipliner yang produktif", "Refleksi: apa artinya ini bagi identitas lo sebagai mahasiswa TP"]}], "PTP6204": [{"nama": "Review Kritis: Satu Teori Belajar dalam Konteks Digital", "type": "esai", "typeLabel": "Review + Analisis", "bobot": "Individual · 3 jurnal min · 1200 kata", "konteks": "Bukan sekadar merangkum teori — dosen minta kritisi relevansinya di era belajar digital dan AI.", "instruksi": "Pilih satu teori belajar. Review 3 jurnal yang mengaplikasikannya dalam digital learning. Tulis analisis kritis: apa yang masih relevan, apa yang perlu diperbarui.", "outline": ["Introduksi teori: prinsip inti dan asumsi epistemologisnya", "Review jurnal 1, 2, 3: konteks, temuan, relevansi teori masing-masing", "Sintesis kritis: titik-titik ketegangan dan kontradiksi antar jurnal", "Posisi lo: apakah teori ini masih cukup untuk era AI?"]}, {"nama": "Studi Kasus: Diagnosis Masalah Belajar", "type": "analisis", "typeLabel": "Studi Kasus", "bobot": "Kelompok 3-4 orang · Presentasi 15 menit", "konteks": "Dosen kasih skenario kelas dengan masalah belajar tertentu — kelompok diagnosis pakai lens teori.", "instruksi": "Skenario: siswa SMK kelas X sulit memahami konsep abstrak desain grafis meski sudah diajarkan berkali-kali. Gunakan minimal 2 teori belajar untuk mendiagnosis dan rancang solusi instruksional.", "outline": ["Identifikasi masalah: apa yang terjadi secara kognitif, bukan hanya gejala permukaan", "Analisis teori 1: penyebab dari lens teori ini dan implikasinya", "Analisis teori 2: penyebab dari lens berbeda — apa yang terlewatkan teori pertama", "Solusi instruksional: konkret, actionable, langsung berbasis teori", "Slide max 10 halaman, visual-heavy, minimal teks paragraf"]}], "MDK6201": [{"nama": "Esai Filosofis: Tujuan Sejati Pendidikan", "type": "esai", "typeLabel": "Esai Filosofis", "bobot": "Individual · 2000 kata · Teks primer wajib", "konteks": "MK sangat filosofis — tugas utama selalu esai mendalam tentang pertanyaan fundamental pendidikan.", "instruksi": "Tulis esai yang menjawab: 'Apakah tujuan pendidikan adalah transmisi budaya, pembebasan individu, atau pembentukan warga negara?' Pilih satu posisi, defend, tunjukkan implikasinya.", "outline": ["Rumusan posisi: satu kalimat tegas di paragraf pertama, bukan pertanyaan", "Landasan filosofis: aliran mana yang mendukung posisi lo", "Dua argumen utama dengan bukti dari teks primer", "Kritik terhadap dua posisi alternatif secara adil", "Implikasi praktis: bagaimana posisi ini mengubah cara guru mengajar atau platform dirancang"]}], "PTP6202": [{"nama": "Analisis Kritis Kurikulum Merdeka", "type": "analisis", "typeLabel": "Analisis Kebijakan", "bobot": "Kelompok · Makalah 15 hal + presentasi", "konteks": "Tugas utama MK ini — analisis kurikulum aktual menggunakan model Tyler sebagai framework.", "instruksi": "Analisis Kurikulum Merdeka menggunakan model Tyler (tujuan, pengalaman, organisasi, evaluasi). Identifikasi kekuatan dan kelemahan struktural. Sertakan rekomendasi berbasis teori.", "outline": ["Deskripsi Kurikulum Merdeka: komponen utama dan filosofi di baliknya", "Analisis komponen Tyler satu per satu — bukan sekadar deskripsi, tapi evaluasi kritis", "Perbandingan dengan satu model kurikulum alternatif (Taba atau backward design)", "Rekomendasi konkret: apa yang perlu diperbaiki dan mengapa"]}, {"nama": "Rancangan Mini-Kurikulum (Backward Design)", "type": "produksi", "typeLabel": "Produk Desain Kurikulum", "bobot": "Individual atau berpasangan · Dokumen + presentasi", "konteks": "Variasi praktis — mahasiswa develop kurikulum mini untuk satu unit pembelajaran pilihan sendiri.", "instruksi": "Rancang kurikulum 1 unit (8-12 jam belajar) menggunakan backward design Wiggins & McTighe. Lengkap: tujuan, peta kompetensi, learning activities, dan rubrik asesmen.", "outline": ["Stage 1: Desired Results — apa yang harus diketahui dan bisa dilakukan peserta didik", "Stage 2: Assessment Evidence — bukti apa yang menunjukkan tujuan tercapai", "Stage 3: Learning Plan — urutan aktivitas yang coherent dan logis", "Peta kompetensi visual (infografis atau diagram)", "Rubrik asesmen dengan deskriptor yang konkret dan terukur"]}], "MKU6212": [{"nama": "Analisis Kasus Transformasi Digital Pendidikan Indonesia", "type": "analisis", "typeLabel": "Analisis Kasus", "bobot": "Individual · 1000 kata + satu visualisasi data", "konteks": "MKU dengan angle teknologi — minta analisis satu kasus nyata transformasi digital di pendidikan Indonesia.", "instruksi": "Pilih satu inisiatif (Merdeka Mengajar, Ruangguru, atau PPDB digital). Analisis menggunakan SWOT + dampak sosial. Sertakan minimal satu visualisasi data.", "outline": ["Deskripsi inisiatif: apa, siapa, kapan, bagaimana, skala", "Analisis SWOT: isi tiap kuadran dengan argumen berbasis data", "Dampak sosial: siapa yang diuntungkan dan siapa yang tertinggal", "Rekomendasi berbasis perspektif ekuitas", "Visualisasi: timeline, chart adopsi, atau infografis dampak"]}], "PTP6207": [{"nama": "Learning Journal: 14 Minggu Self-Regulated Learning", "type": "praktik", "typeLabel": "Refleksi Journal", "bobot": "Individual · Mingguan · Dikumpul akhir semester", "konteks": "Tugas paling khas MK ini — dokumentasi proses belajar mandiri selama satu semester penuh.", "instruksi": "Buat learning journal mingguan dengan format: apa yang dipelajari, strategi yang dipakai, hambatan yang dihadapi, rencana minggu depan. Sertakan refleksi mid-semester dan akhir semester.", "outline": ["Template tiap minggu: belajar apa, strategi apa, hambatan apa, rencana apa", "Mid-semester (minggu 7): pola apa yang lo lihat dari 7 minggu terakhir?", "Final reflection (minggu 14): bagaimana SRL lo berkembang, apa yang masih perlu diimprove", "Self-assessment menggunakan rubrik SRL Zimmerman: nilai diri sendiri secara jujur"]}], "PTP6203": [{"nama": "Analisis Kegagalan Komunikasi dalam Pembelajaran", "type": "analisis", "typeLabel": "Analisis Kasus", "bobot": "Individual · 1000 kata", "konteks": "Tugas klasik MK komunikasi — temukan kasus nyata di mana komunikasi dalam pembelajaran gagal.", "instruksi": "Temukan atau buat skenario kegagalan komunikasi dalam pembelajaran. Analisis menggunakan Shannon-Weaver dan Berlo: identifikasi di mana noise terjadi dan mengapa pesan tidak sampai.", "outline": ["Deskripsi kasus: konteks, pelaku, apa yang terjadi secara konkret", "Analisis Shannon-Weaver: source, channel, receiver, noise di mana?", "Analisis Berlo SMCR: faktor sender, message, channel, receiver", "Identifikasi titik kegagalan komunikasi yang paling krusial", "Rekomendasi redesain pesan atau channel"]}, {"nama": "Desain Skenario Komunikasi Instruksional", "type": "produksi", "typeLabel": "Produk Desain", "bobot": "Kelompok · Dokumen + role-play", "konteks": "Variasi praktis — merancang skenario komunikasi yang efektif untuk konteks pembelajaran tertentu.", "instruksi": "Pilih satu konteks pembelajaran. Rancang skenario komunikasi instruksional yang efektif dari sisi komunikator, medium, pesan, dan mekanisme feedback. Simulasikan dalam role-play 10 menit.", "outline": ["Analisis konteks dan karakteristik penerima pesan yang spesifik", "Rancangan pesan: verbal, nonverbal, dan paralinguistik", "Pemilihan channel dengan justifikasi yang berbasis teori", "Mekanisme feedback yang dibangun dalam skenario", "Script role-play dan lembar refleksi pasca simulasi"]}], "MDK6202": [{"nama": "Studi Kasus Perkembangan Kognitif", "type": "analisis", "typeLabel": "Studi Kasus", "bobot": "Individual · 1200 kata", "konteks": "Tugas paling umum di MK psikologi pendidikan — analisis perkembangan menggunakan lens teori.", "instruksi": "Studi kasus siswa SMA kelas 10 yang kesulitan memahami konsep abstrak. Analisis menggunakan Piaget (formal operasional) dan Vygotsky (ZPD + scaffolding). Buat rekomendasi instruksional.", "outline": ["Profil subjek: karakteristik kognitif dan sosial yang relevan", "Analisis Piaget: apakah siswa sudah di tahap formal operasional? buktinya apa?", "Analisis Vygotsky: di mana ZPD-nya, scaffolding apa yang konkret dibutuhkan", "Rekomendasi instruksional: langsung actionable, bukan generik", "Refleksi: keterbatasan pendekatan teori klasik untuk kasus ini"]}], "MKU6218": [{"nama": "Desain Aktivitas Pembelajaran Inklusif (UDL)", "type": "produksi", "typeLabel": "Produk UDL", "bobot": "Kelompok · Dokumen desain + presentasi", "konteks": "MK ini berakhir dengan output desain aktivitas yang mengakomodasi keberagaman peserta didik.", "instruksi": "Pilih satu topik pembelajaran. Desain aktivitasnya menggunakan tiga prinsip UDL: multiple means of representation, action & expression, dan engagement. Pastikan bisa diikuti semua peserta didik.", "outline": ["Analisis keberagaman peserta didik yang spesifik (jangan generik 'semua gaya belajar')", "Desain representasi: materi dalam minimal tiga format berbeda", "Desain ekspresi: cara menunjukkan pemahaman yang beragam", "Desain engagement: bagaimana motivasi dan partisipasi difasilitasi secara nyata", "Checklist aksesibilitas digital jika ada komponen online"]}], "MKU6201": [{"nama": "Esai Reflektif: Nilai Agama dalam Praktik Profesional TP", "type": "esai", "typeLabel": "Esai Reflektif", "bobot": "Individual · 800-1000 kata", "konteks": "MK agama di universitas hampir selalu berakhir dengan esai reflektif — kaitkan nilai agama dengan bidang studi.", "instruksi": "Tulis esai tentang bagaimana minimal tiga nilai agama relevan dengan praktik Teknologi Pendidikan. Bukan ceramah — ini etika profesional berbasis nilai.", "outline": ["Pendahuluan: relevansi agama dalam konteks profesional yang non-dogmatis", "Nilai 1 dengan relevansi konkret di TP (misal: amanah = integritas akademik dan hak cipta)", "Nilai 2 dengan relevansi konkret di TP", "Nilai 3 dengan relevansi konkret di TP", "Refleksi personal: bagaimana lo konkretnya akan mengintegrasikan ini"]}], "MKU6207": [{"nama": "Makalah: Demokrasi Pendidikan di Indonesia", "type": "esai", "typeLabel": "Makalah Analitis", "bobot": "Individual atau kelompok · 10-12 halaman", "konteks": "PKn hampir selalu berakhir dengan makalah tentang isu kebangsaan — frame sebagai analisis kritis, bukan hafalan.", "instruksi": "Analisis: apakah sistem pendidikan Indonesia saat ini mendukung atau menghambat demokrasi? Gunakan konsep demokrasi deliberatif atau partisipatif. Sertakan data dan kasus konkret.", "outline": ["Konsep demokrasi: pilih satu definisi operasional yang akan digunakan secara konsisten", "Analisis kebijakan: UU Sisdiknas dan Kurikulum Merdeka — demokratis atau tidak? dengan bukti", "Kasus 1: akses dan ekuitas — gap pendidikan desa dan kota dengan data", "Kasus 2: partisipasi stakeholder dalam pembuatan kebijakan pendidikan", "Rekomendasi konkret berbasis evidence, bukan slogan"]}], "FIP6201": [{"nama": "Esai Kritis: Aliran Filsafat dan Implikasinya pada Desain Pembelajaran", "type": "esai", "typeLabel": "Esai Filosofis", "bobot": "Individual · 2000-2500 kata · Teks primer wajib", "konteks": "MK terbaik lo — tugas utama hampir pasti esai mendalam yang minta lo ambil posisi filosofis dan defend secara akademik.", "instruksi": "Pilih satu aliran filsafat (eksistensialisme, pragmatisme, atau rekonstruksionisme sosial). Analisis implikasinya pada cara merancang pembelajaran. Gunakan minimal dua teks primer. Ambil posisi.", "outline": ["Asumsi ontologis dan epistemologis aliran yang lo pilih", "Implikasi terhadap peran guru: fasilitator atau otoritas? dengan argumen", "Implikasi terhadap kurikulum: subject-centered atau learner-centered?", "Implikasi terhadap asesmen: standardisasi vs. authentic assessment", "Posisi lo: aliran mana yang paling coherent untuk pendidikan kritis?", "Kritik terhadap aliran lain secara adil dan berbasis argumen"]}, {"nama": "Jurnal Reflektif Filosofis: Satu Semester", "type": "praktik", "typeLabel": "Refleksi Mingguan", "bobot": "Individual · 8-10 entri · 300 kata per entri", "konteks": "Banyak dosen Filsafat Pendidikan minta jurnal reflektif sepanjang semester — bukan tugas ringan kalau dikerjain serius.", "instruksi": "Tulis jurnal reflektif 8-10 entri. Tiap entri: (1) satu konsep filsafat minggu itu, (2) koneksinya ke pengalaman atau observasi nyata, (3) pertanyaan baru yang muncul dan belum terjawab.", "outline": ["Format tiap entri: konsep — koneksi ke realitas — pertanyaan terbuka", "Minimal satu entri tentang Freire dan apa artinya bagi desain teknologi pendidikan", "Minimal satu entri tentang eksistensialisme dan makna belajar bagi lo secara personal", "Entri akhir: bagaimana 14 minggu filsafat mengubah cara lo melihat TP"]}], "MDK6204": [{"nama": "Analisis Kritis: Satu Fenomena Sosial Pendidikan", "type": "analisis", "typeLabel": "Analisis Sosial Kritis", "bobot": "Individual · 1500 kata · Rujuk Bourdieu atau Freire", "konteks": "MK sosiologi pendidikan hampir selalu minta analisis fenomena nyata menggunakan lens sosiologis.", "instruksi": "Pilih satu fenomena problematik (gap kualitas pendidikan swasta-negeri, les privat sebagai reproduksi kelas, atau EdTech komersial). Analisis menggunakan Bourdieu atau Freire.", "outline": ["Deskripsi fenomena: data, konteks, skala yang konkret", "Lens analitik: jelaskan konsep yang dipakai (modal budaya, habitus, banking education, dll)", "Analisis: bagaimana fenomena ini mereproduksi ketidaksetaraan secara sistemik", "Siapa yang diuntungkan dari status quo ini, dan bagaimana mekanismenya", "Alternatif: apa yang perlu berubah dan siapa yang harus bergerak pertama"]}, {"nama": "Mini Etnografi: Budaya Belajar di Satu Konteks", "type": "praktik", "typeLabel": "Penelitian Kualitatif Mini", "bobot": "Kelompok · Laporan observasi + analisis", "konteks": "Variasi tugas — beberapa dosen minta observasi lapangan dan laporan etnografis sederhana.", "instruksi": "Observasi 2-3 sesi di satu konteks belajar. Dokumentasi: interaksi sosial, norma yang berlaku, siapa yang punya power, apa yang tidak pernah diucapkan. Tulis laporan dari perspektif antropologi budaya.", "outline": ["Deskripsi setting: konteks, partisipan, waktu dan durasi observasi", "Catatan lapangan: deskriptif dan faktual, bukan interpretatif dulu", "Analisis: norma dan nilai apa yang berlaku secara implisit", "Analisis power: siapa yang dominan, siapa yang terpinggirkan dan bagaimana", "Refleksivitas: bagaimana posisi lo sebagai peneliti mempengaruhi observasi"]}], "PTP6219": [{"nama": "Draft Paper Ilmiah Format IMRaD", "type": "esai", "typeLabel": "Paper Akademik", "bobot": "Individual · IMRaD · 3000-4000 kata · APA 7th", "konteks": "Tugas inti MK — output adalah draft paper yang bisa dikembangkan jadi artikel jurnal sesungguhnya.", "instruksi": "Tulis draft paper ilmiah dengan format IMRaD tentang topik TP yang lo minati. Bisa literature review sistematis atau studi kasus. Minimal 15 referensi dari jurnal terindeks.", "outline": ["Abstract 150-200 kata: structured (background, aim, method, finding, conclusion)", "Introduction: latar belakang, research gap, tujuan, pertanyaan penelitian yang jelas", "Method: pendekatan, sumber data, teknik analisis dengan justifikasi", "Result: temuan utama dengan dukungan data atau bukti", "Discussion: interpretasi, hubungan dengan literatur, implikasi teoritis dan praktis", "Conclusion: jawaban atas pertanyaan penelitian, keterbatasan, rekomendasi", "References: APA 7th, minimal 15 jurnal terindeks Scopus atau SINTA"]}], "MKU6210": [{"nama": "Summary dan Critical Response: Academic Journal", "type": "esai", "typeLabel": "Academic Writing", "bobot": "Individual · 600-800 kata · Full English", "konteks": "MK Bahasa Inggris di TP hampir selalu pakai jurnal akademik berbahasa Inggris sebagai bahan utama.", "instruksi": "Pilih satu jurnal educational technology dari ERIC atau Scopus. Tulis summary (200 kata) dan critical response (400-600 kata) yang mengevaluasi kualitas argumen, metodologi, dan relevansi.", "outline": ["Summary: penulis, tahun, jurnal, tujuan, metode, temuan utama — factual dan padat", "Critical response: kekuatan — apa yang dilakukan dengan baik dan mengapa", "Critical response: kelemahan — gap, asumsi bermasalah, atau generalisasi berlebih", "Personal stance: relevansi temuan ini untuk konteks pendidikan Indonesia", "Vocabulary note: 5-10 academic vocabulary baru beserta contoh penggunaannya"]}, {"nama": "Academic Presentation: EdTech Trend", "type": "praktik", "typeLabel": "Presentasi Akademik", "bobot": "Individual atau berpasangan · 8-10 menit · English", "konteks": "Variasi tugas — presentasi dalam bahasa Inggris tentang satu tren dalam educational technology.", "instruksi": "Siapkan presentasi 8-10 menit dalam bahasa Inggris tentang satu tren EdTech (AI in education, adaptive learning, atau gamification). Siapkan diri untuk Q&A dalam bahasa Inggris.", "outline": ["Opening hook: satu fakta mengejutkan atau pertanyaan provokatif — bukan definisi", "Definition & context: apa tren ini dan mengapa penting sekarang", "Evidence: dua sampai tiga contoh atau data dari penelitian yang kredibel", "Critical perspective: apa risiko, keterbatasan, atau kritik terhadap tren ini", "Closing: satu takeaway yang memorable", "Q&A prep: antisipasi tiga pertanyaan sulit dan latih jawaban dalam bahasa Inggris"]}], "PTP6213": [{"nama": "Review Kritis: Analisis Satu Platform Edukasi", "type": "analisis", "typeLabel": "Analisis Media", "bobot": "Individual · 1000 kata + screenshot", "konteks": "Tugas paling umum di MK Media Pendidikan — review kritis satu media atau platform menggunakan teori Dale dan Briggs.", "instruksi": "Pilih satu platform edukasi (Ruangguru, Khan Academy, atau Zenius). Analisis menggunakan kerucut pengalaman Dale dan klasifikasi media Briggs. Evaluasi: apakah platform ini mengoptimalkan potensinya?", "outline": ["Deskripsi platform: fitur utama, target pengguna, model bisnis singkat", "Analisis Dale's Cone: di level mana platform ini beroperasi dan mengapa", "Analisis Briggs: klasifikasi media yang digunakan platform", "Evaluasi kesesuaian antara media dan tujuan pembelajaran yang diklaim", "Rekomendasi: apa yang bisa diperbaiki secara instruksional dengan justifikasi"]}], "PTP6212": [{"nama": "Lesson Plan Berbasis Problem-Based Learning", "type": "produksi", "typeLabel": "Produk Instruksional", "bobot": "Individual · Format standar LP · 90 menit", "konteks": "Tugas utama — develop lesson plan yang benar-benar mengimplementasikan satu strategi secara konsisten.", "instruksi": "Rancang lesson plan 90 menit untuk topik pilihan lo menggunakan Problem-Based Learning. Semua komponen harus coherent dengan prinsip PBL: ill-structured problem, self-directed learning, kolaborasi.", "outline": ["Identitas LP: mata pelajaran, kelas, waktu, kompetensi dasar yang spesifik", "Tujuan pembelajaran: SMART, minimal tiga tujuan di level Bloom yang berbeda", "Skenario problem: masalah dunia nyata yang genuinely ill-structured", "Fase PBL: problem identification, research, solution, presentation — detail per fase", "Asesmen: rubrik penilaian proses dan produk yang terpisah dengan deskriptor jelas"]}, {"nama": "Microteaching: Demonstrasi Strategi Pembelajaran", "type": "praktik", "typeLabel": "Praktik Mengajar", "bobot": "Individual · 10-15 menit · Peer feedback", "konteks": "Ini yang butuh prep mental extra — tampil ngajar di depan teman dengan strategi tertentu yang dinilai.", "instruksi": "Lakukan microteaching 10-15 menit menggunakan strategi pilihan lo. Pasca-microteaching: tulis refleksi 500 kata tentang apa yang berjalan baik, apa yang perlu diperbaiki, dan mengapa.", "outline": ["Prep: cue cards per fase, bukan baca teks panjang di depan kelas", "Opening: hook 2 menit yang benar-benar menarik perhatian, bukan 'baik hari ini kita akan belajar...'", "Core activity: implementasi strategi — semua keputusan harus bisa lo justifikasi kalau ditanya", "Closing: summary dan bridge yang meaningful, bukan sekedar 'sekian'", "Post-microteaching reflection: jujur, spesifik tentang momen tertentu, tidak defensif"]}], "PTP6206": [{"nama": "Profil Peserta Didik dan Implikasi Instruksional", "type": "analisis", "typeLabel": "Analisis Karakteristik", "bobot": "Individual · 1200 kata", "konteks": "Tugas ini mengharuskan lo memahami siapa 'user' dari desain pembelajaran — framing paling relevan untuk lo.", "instruksi": "Pilih satu kelompok peserta didik spesifik (misal: remaja SMK usia 16-18 atau karyawan pelatihan). Buat profil komprehensif menggunakan teori perkembangan. Sertakan implikasi instruksional konkret.", "outline": ["Karakteristik perkembangan kognitif: di tahap mana, apa impikasinya secara konkret", "Karakteristik perkembangan sosio-emosional: kebutuhan afektif yang relevan", "Motivasi belajar: gunakan Self-Determination Theory (autonomy, competence, relatedness)", "Critical examination: apakah konsep 'gaya belajar' masih valid? analisis literatur terkini", "Implikasi instruksional: lima rekomendasi konkret untuk desain pembelajaran"]}], "PTP6231": [{"nama": "Peta dan Analisis Sumber Belajar", "type": "analisis", "typeLabel": "Analisis Sistem", "bobot": "Kelompok · Peta visual + laporan 800 kata", "konteks": "Tugas MK ini biasanya minta identifikasi dan mapping sumber belajar di satu konteks tertentu.", "instruksi": "Pilih satu lembaga atau konteks. Identifikasi dan petakan semua sumber belajar (manusia, materi, alat, metode, lingkungan). Evaluasi utilisasi dan buat rekomendasi pengelolaan.", "outline": ["Peta sumber belajar: visual diagram lima kategori AECT yang jelas dan informatif", "Analisis utilisasi: seberapa optimal tiap kategori sumber dimanfaatkan?", "Gap analysis: sumber apa yang dibutuhkan tapi belum ada atau under-utilized", "Rekomendasi pengelolaan: prioritas, estimasi biaya, dan feasibility", "Laporan tertulis 800 kata dengan peta sebagai lampiran visual"]}], "PTP6220": [{"nama": "Rancangan Sistem Pengelolaan Kelas", "type": "produksi", "typeLabel": "Produk Manajemen", "bobot": "Individual · Dokumen sistem + justifikasi teori", "konteks": "Tugas MK ini adalah merancang sistem pengelolaan kelas yang coherent dan berbasis teori.", "instruksi": "Rancang sistem pengelolaan kelas untuk satu konteks spesifik. Sistem harus mencakup: norma kelas, prosedur rutin, strategi untuk berbagai dinamika, dan mekanisme feedback.", "outline": ["Konteks: siapa peserta didiknya, setting pembelajaran, tujuan pengelolaan", "Norma kelas: bagaimana norma dibangun bersama, bukan didikte secara sepihak", "Prosedur rutin: opening, transisi antar aktivitas, closing yang efektif", "Strategi untuk situasi spesifik: konflik, demotivasi, dominasi satu orang", "Mekanisme feedback: bagaimana iklim kelas dievaluasi secara ongoing"]}], "MKU6208": [{"nama": "Esai: Pancasila dan Polarisasi Digital", "type": "esai", "typeLabel": "Esai Tematik", "bobot": "Individual · 800 kata", "konteks": "Survive mode tapi dengan angle yang genuinely menarik: hubungan Pancasila dan fenomena digital.", "instruksi": "Tulis esai tentang relevansi sila ke-3 di era filter bubble dan polarisasi media sosial. Gunakan satu kasus nyata. Ini bukan ceramah — ini analisis.", "outline": ["Kondisi: apa yang terjadi pada persatuan Indonesia di era algoritma media sosial", "Mekanisme: bagaimana filter bubble secara konkret memperburuk fragmentasi", "Relevansi sila ke-3: bukan slogan, tapi sebagai prinsip desain ruang publik digital", "Rekomendasi: satu tindakan konkret yang bisa dilakukan warga digital biasa"]}], "MKU6209": [{"nama": "Makalah Akademik dalam Bahasa Indonesia Baku", "type": "esai", "typeLabel": "Makalah Akademik", "bobot": "Individual · 10-12 halaman · EYD yang benar", "konteks": "MK Bahasa Indonesia di kampus hampir selalu outputnya makalah akademik — fokusnya di kualitas bahasa, bukan hanya konten.", "instruksi": "Tulis makalah akademik tentang satu topik Teknologi Pendidikan menggunakan Bahasa Indonesia baku sesuai EYD terbaru. Perhatikan: kalimat efektif, paragraf koheren, transisi logis, dan kutipan yang benar.", "outline": ["Judul yang informatif dan spesifik, bukan generik seperti 'Makalah Teknologi Pendidikan'", "Abstrak 150 kata dalam Bahasa Indonesia baku yang padat dan informatif", "Pendahuluan: latar belakang yang membangun, rumusan masalah, tujuan penulisan", "Pembahasan: minimal tiga subbab yang saling berkaitan secara logis", "Kesimpulan dan saran yang spesifik", "Daftar pustaka dengan format yang konsisten"]}], "PTP6214": [{"nama": "Produksi Set Materi Visual Pembelajaran", "type": "produksi", "typeLabel": "Produk Desain Visual", "bobot": "Individual · Min. 3 format · Portofolio", "konteks": "Tugas paling direct dari MK ini — produce actual visual learning materials, bukan hanya analisis.", "instruksi": "Pilih satu topik pembelajaran. Desain materi visual dalam minimal tiga format: infografis, slide presentasi, dan one-pager handout. Semua harus menerapkan prinsip Gestalt, tipografi yang terbaca, dan hierarchy yang jelas.", "outline": ["Analisis audiens dan tujuan komunikasi visual yang spesifik", "Infografis proses: satu konsep kompleks divisualisasikan dengan jelas dan elegan", "Slide deck: 5-7 slide, minimal teks paragraf, visual-heavy dengan narasi yang kuat", "One-pager: ringkasan printable yang bisa berdiri sendiri tanpa penjelasan tambahan", "Rationale satu halaman: justifikasi setiap keputusan desain yang lo buat"]}, {"nama": "Peer Critique: Analisis Desain Pesan Existing", "type": "analisis", "typeLabel": "Analisis Kritis Desain", "bobot": "Individual · 800 kata + anotasi visual", "konteks": "Variasi tugas — mengkritisi desain media pendidikan yang sudah ada menggunakan framework desain pesan.", "instruksi": "Temukan satu materi pembelajaran visual yang buruk secara desain. Buat anotasi kritis menggunakan prinsip desain pesan: identifikasi masalah, jelaskan mengapa masalah, dan redesain minimal satu elemen.", "outline": ["Screenshot original dengan anotasi yang jelas di tiap elemen bermasalah", "Analisis tipografi: keterbacaan, hierarchy, konsistensi — dengan referensi prinsip", "Analisis warna: kontras, makna, konsistensi — dengan standar aksesibilitas", "Analisis layout: penerapan prinsip Gestalt — mana yang dilanggar dan dampaknya", "Redesain: minimal satu elemen yang lo perbaiki dengan versi baru yang lo buat sendiri"]}], "PTP6215": [{"nama": "Dokumen Desain Instruksional ADDIE", "type": "produksi", "typeLabel": "ID Document Lengkap", "bobot": "Individual atau berpasangan · Dokumen lengkap + prototype", "konteks": "Tugas terbesar di MK ini — produce full instructional design document untuk satu unit pembelajaran.", "instruksi": "Develop dokumen desain instruksional lengkap menggunakan ADDIE untuk topik yang lo genuinely minati. Output: analisis kebutuhan, tujuan terstruktur, blueprint media, flowchart, dan prototype satu komponen.", "outline": ["Analysis: needs assessment, learner analysis, task analysis, context analysis — masing-masing dengan data", "Design: tujuan terminal dan enabling objectives, sequence konten, media blueprint", "Development: prototype satu komponen yang benar-benar dibuat (bukan dideskripsikan)", "Implementation plan: bagaimana ini akan disampaikan dalam kondisi nyata", "Evaluation plan: strategi evaluasi formatif dan sumatif yang konkret dan feasible", "Rationale: justifikasi setiap keputusan desain yang signifikan"]}], "PTP6232": [{"nama": "Esai Kritis: Banking Education vs. Problem-Posing", "type": "esai", "typeLabel": "Esai Pedagogi Kritis", "bobot": "Individual · 2000 kata · Rujuk Freire langsung", "konteks": "MK paling intelektual kuat di kurikulum — tugas utama hampir pasti analisis Freire dengan teks primer.", "instruksi": "Baca bab 2 Pedagogy of the Oppressed. Tulis esai yang menjelaskan distingsi banking vs. problem-posing, menganalisis satu contoh nyata banking education di Indonesia, dan bayangkan transformasinya.", "outline": ["Introduksi banking education: asumsi epistemologisnya yang paling mendasar", "Introduksi problem-posing: apa yang berbeda secara fundamental, bukan hanya metodologis", "Kasus nyata: satu praktik di pendidikan Indonesia yang banking — dengan data atau observasi", "Analisis kritis: mengapa praktik ini bertahan, siapa yang diuntungkan dari status quo", "Transformasi konkret: bagaimana mengubah praktik ini jadi problem-posing, langkah per langkah", "Posisi lo: apakah transformasi ini realistis atau utopis? argumen lo apa?"]}, {"nama": "Position Paper: EdTech — Pembebasan atau Reproduksi?", "type": "esai", "typeLabel": "Position Paper", "bobot": "Individual · 1500 kata · Posisi tegas", "konteks": "Variasi tugas — mengambil posisi tentang isu kontroversial dalam pedagogi kritis yang relevan dengan TP.", "instruksi": "Ambil posisi: 'Apakah EdTech komersial mereproduksi atau membebaskan ketidaksetaraan pendidikan?' Defend dengan argumen dari Freire, Illich, atau Selwyn. Jangan netral.", "outline": ["Rumusan posisi: satu kalimat tegas di paragraf pertama, bukan di kesimpulan", "Argumen 1 dengan evidence dari teori dan kasus nyata yang spesifik", "Argumen 2 dengan evidence dari teori dan kasus nyata yang berbeda", "Counter-argument yang adil: apa yang akan dikatakan pihak lawan", "Bantahan counter-argument: mengapa argumen lawan tidak cukup kuat", "Implikasi: apa artinya posisi ini untuk cara lo akan merancang produk TP"]}], "PTP6310": [{"nama": "Proposal Penelitian Mini", "type": "proposal", "typeLabel": "Proposal Penelitian", "bobot": "Individual · 15-20 halaman · Struktur proposal lengkap", "konteks": "Tugas utama MK ini — develop proposal yang viable dan bisa dikembangkan menjadi skripsi.", "instruksi": "Tulis proposal penelitian tentang topik TP. Pilih pendekatan kuantitatif, kualitatif, atau mixed. Pastikan ada novelty — bukan replikasi. Sertakan tinjauan literatur minimal 10 sumber dan draft instrumen.", "outline": ["Bab 1: latar belakang yang membangun urgensi, identifikasi masalah, rumusan masalah, tujuan, manfaat", "Bab 2: kajian teori dengan kerangka berpikir yang jelas — minimal 10 referensi", "Bab 3: metode — pendekatan, desain penelitian, subjek, instrumen, teknik analisis", "Draft instrumen: kuesioner atau panduan wawancara yang konkret", "Daftar pustaka: APA 7th, minimal 10 jurnal terindeks SINTA atau Scopus"]}], "PTP6221": [{"nama": "Naskah Video Pembelajaran dengan Storyboard", "type": "produksi", "typeLabel": "Scriptwriting + Storyboard", "bobot": "Individual · Naskah lengkap + storyboard", "konteks": "Output utama MK ini adalah naskah siap produksi — bukan outline, bukan sinopsis.", "instruksi": "Tulis naskah video pembelajaran 5-8 menit dalam format two-column script (VISUAL | AUDIO). Sertakan storyboard minimal 10 panel. Naskah harus: opening yang grabbing, struktur jelas, dan closing yang memorable.", "outline": ["Treatment: sinopsis, tujuan pembelajaran, target audiens, tone, estimasi durasi", "Two-column script: VISUAL (apa yang terlihat, termasuk transisi) | AUDIO (narasi, dialog, musik, SFX)", "Storyboard: 10-15 panel dengan sketsa dan deskripsi shot yang jelas", "Catatan produksi: apa saja yang perlu disiapkan sebelum shooting dimulai", "Revisi berdasarkan peer feedback sebelum versi final"]}, {"nama": "Naskah Animasi Eksplanatif", "type": "produksi", "typeLabel": "Animation Script", "bobot": "Individual · Script + storyboard animasi", "konteks": "Variasi tugas yang langsung relevan untuk lo yang punya skill After Effects dan Moho.", "instruksi": "Tulis naskah dan storyboard untuk animasi eksplanatif 3-5 menit yang menjelaskan satu konsep abstrak dalam pendidikan (konstruktivisme, ZPD, atau model ADDIE). Fokus: membuat yang invisible jadi visible.", "outline": ["Concept brief: konsep apa, mengapa perlu divisualisasikan, pendekatan visual yang lo pilih", "Script naratif: narasi yang jelas, concise, dan genuinely engaging bukan sekadar informatif", "Storyboard: tiap scene dengan sketsa dan keterangan gerak animasi yang spesifik", "Style guide: palet warna, karakter jika ada, font, pacing per scene", "Timing chart: breakdown durasi tiap scene dengan justifikasi"]}], "PTP6217": [{"nama": "Training Design Document (TDD) dengan Evaluasi Kirkpatrick", "type": "produksi", "typeLabel": "Dokumen Desain Pelatihan", "bobot": "Kelompok · Dokumen lengkap + presentasi ke 'klien'", "konteks": "MK ini simulate konteks korporat — outputnya TDD yang realistis seperti yang dipakai di industri pelatihan.", "instruksi": "Lakukan training needs analysis fiktif untuk satu perusahaan atau organisasi. Develop TDD lengkap menggunakan ADDIE untuk konteks pelatihan. Sertakan evaluasi level 1-4 Kirkpatrick.", "outline": ["TNA: identifikasi performance gap yang konkret dan penyebabnya — apakah training solusinya?", "Tujuan pelatihan: terminal dan enabling objectives yang SMART", "Desain: sequence, strategi instruksional, media pilihan dengan justifikasi", "Rencana implementasi: logistik, fasilitator, jadwal, biaya estimasi", "Evaluasi Kirkpatrick: instrumen konkret untuk level 1, 2, 3, dan 4"]}], "MKU6213": [{"nama": "Business Plan Produk atau Layanan Edukasi Digital", "type": "produksi", "typeLabel": "Business Plan + Pitch", "bobot": "Kelompok atau individual · BMC + pitching 10 menit", "konteks": "MK paling relevan untuk entrepreneurship track lo — outputnya bisa jadi langkah awal nyata platform yang lo rencanakan.", "instruksi": "Develop business plan untuk produk atau layanan di bidang TP menggunakan Business Model Canvas. Fokus: market yang nyata, value proposition yang jelas, model bisnis yang sustainable. Pitch seolah lo presentasi ke investor.", "outline": ["Business Model Canvas: sembilan blok yang diisi dengan data dan argumen, bukan asumsi kosong", "Problem statement: siapa yang punya masalah ini, seberapa besar skala dan urgensinya", "Value proposition: apa yang benar-benar berbeda dari yang sudah ada di pasar", "Customer segment: siapa target yang paling spesifik — bukan 'semua orang yang butuh belajar'", "Revenue model: bagaimana bisnis ini menghasilkan uang secara sustainable", "Pitch deck: 8-10 slide, desain clean, penyampaian confident tanpa membaca slide"]}], "PTP6225": [{"nama": "Pengembangan Instrumen Asesmen Lengkap", "type": "produksi", "typeLabel": "Produk Instrumen", "bobot": "Individual · Set instrumen + analisis validitas", "konteks": "Tugas utama MK ini — develop instrumen asesmen yang valid, reliabel, dan actually usable.", "instruksi": "Kembangkan set instrumen asesmen: tes kognitif 20 soal, rubrik penilaian produk, dan lembar self-assessment peserta didik. Lakukan analisis butir soal sederhana dan expert review.", "outline": ["Kisi-kisi: matriks tujuan pembelajaran × tingkat kognitif Bloom yang seimbang", "Tes kognitif: 20 soal dengan kunci jawaban dan justifikasi tiap jawaban benar", "Rubrik produk: kriteria yang jelas, deskriptor empat level yang terdifferensiasi, bobot yang justified", "Self-assessment: 5-8 pertanyaan reflektif yang genuinely mendorong metacognition", "Analisis butir: tingkat kesukaran dan daya beda dengan perhitungan manual"]}], "PTP6216": [{"nama": "Matriks Komparasi Empat Model Pembelajaran", "type": "analisis", "typeLabel": "Analisis Komparatif", "bobot": "Kelompok · Matriks + presentasi", "konteks": "Tugas MK ini hampir selalu komparasi — tapi bisa sangat surface-level kalau tidak dikerjain dengan depth.", "instruksi": "Bandingkan empat model pembelajaran dalam aspek: landasan teori, peran guru, peran peserta didik, konteks optimal, kekurangan, dan bukti penelitian. Sertakan rekomendasi kontekstual.", "outline": ["Matriks 4x6 dengan analisis, bukan sekadar kata kunci atau deskripsi dangkal", "Landasan teori tiap model: dari teori belajar mana ia berasal?", "Evidence penelitian: satu penelitian per model yang menunjukkan efektivitasnya dengan data", "Analisis kritis: kekurangan yang sering tidak diakui dalam literatur promosi model", "Rekomendasi kontekstual: model X optimal untuk situasi Y karena Z — konkret dan justified"]}], "PTP6234": [{"nama": "Analisis Kasus Dilema Etika Profesi TP", "type": "analisis", "typeLabel": "Analisis Etika", "bobot": "Individual · 1000 kata · Framework etika", "konteks": "MK ini hampir selalu pakai pendekatan studi kasus untuk isu etika — pilih yang genuinely kamu pikirkan.", "instruksi": "Analisis satu dilema etika dalam TP (penggunaan AI generate konten tanpa disclosure, data peserta dijual, atau plagiarisme modul). Gunakan kode etik AECT dan framework etika filosofis.", "outline": ["Deskripsi kasus: apa yang terjadi, siapa yang terlibat, apa yang dipertaruhkan", "Identifikasi dilema: nilai apa yang berkonflik satu sama lain", "Analisis AECT code of ethics: pasal mana yang relevan dan bagaimana diterapkan", "Analisis framework etika: consequentialist view vs. deontological view", "Posisi lo: tindakan paling etis adalah apa dan mengapa — jangan netral", "Implikasi untuk praktik profesional lo ke depan"]}], "PTP6329": [{"nama": "Produksi Video Pembelajaran End-to-End", "type": "produksi", "typeLabel": "Produksi Video Full Pipeline", "bobot": "Individual atau berpasangan · 5-10 menit · Showreel quality", "konteks": "3 SKS = project besar. Ini adalah MK paling portofolio-worthy di seluruh kurikulum TP untuk lo dengan DKV background.", "instruksi": "Produksi video pembelajaran instruksional 5-10 menit dari nol. Full pipeline: brief & treatment, naskah & storyboard, shooting, editing & color, review & revisi, final cut. Topik bebas tapi relevan pendidikan.", "outline": ["Pre-production: treatment lengkap, naskah, storyboard, shot list, checklist kebutuhan alat", "Production: shooting dengan minimal tiga shot type berbeda, lighting yang diperhatikan", "Post-production: editing, musik atau SFX yang appropriate, lower thirds, color grading minimal", "Review: self-review checklist + peer review dengan feedback yang spesifik", "Deliverable: file video final dalam resolusi tinggi + production document sebagai lampiran"]}, {"nama": "Analisis Kritis Video Pembelajaran Existing", "type": "analisis", "typeLabel": "Analisis Produksi", "bobot": "Individual · 800 kata + timestamp anotasi", "konteks": "Variasi tugas awal sebelum produksi — menganalisis kritis video yang sudah ada menggunakan framework multimedia learning.", "instruksi": "Pilih satu video pembelajaran dari YouTube (durasi 5-15 menit). Analisis menggunakan framework produksi instruksional dan prinsip multimedia learning Mayer.", "outline": ["Metadata: judul, channel, durasi, views, tahun upload", "Analisis struktur naratif: opening, isi, closing — coherent atau tidak?", "Analisis visual: shot variety, motion graphics, penggunaan teks on screen", "Analisis audio: narasi, musik, SFX — kualitas dan kesesuaian instruksional", "Prinsip Mayer: apakah coherence, signaling, segmenting diterapkan dengan baik?", "Timestamp anotasi: contoh konkret momen baik dan buruk dengan keterangan yang spesifik"]}], "PTP6228": [{"nama": "Set Media Grafis Pembelajaran", "type": "produksi", "typeLabel": "Produksi Desain Grafis", "bobot": "Individual · Min. 3 produk · Portofolio", "konteks": "DKV background lo = unfair advantage yang harus dikapitalisasi, bukan disia-siakan.", "instruksi": "Produksi set media grafis untuk satu topik: infografis proses, poster konsep, dan komik strip edukatif 4-6 panel. Semua harus memenuhi prinsip desain pesan DAN punya estetika yang kuat.", "outline": ["Infografis proses: satu proses step-by-step yang divisualisasikan dengan jelas dan elegan", "Poster konsep: satu big idea yang bisa dipahami dalam 10 detik tanpa penjelasan tambahan", "Komik strip: storytelling yang mengajarkan konsep melalui karakter dan narasi yang engaging", "Rationale satu halaman: justifikasi keputusan desain untuk tiap produk secara spesifik", "File dalam format digital (PDF) dengan pertimbangan print (resolusi, CMYK, bleed)"]}], "PTP6224": [{"nama": "Build Kursus E-Learning Lengkap di LMS", "type": "produksi", "typeLabel": "Produk E-Learning", "bobot": "Individual atau berpasangan · Full LMS course", "konteks": "Tugas yang paling direct connect ke tujuan platform digital lo. Treat ini sebagai proof of concept platform lo.", "instruksi": "Build satu kursus e-learning lengkap di Moodle atau Google Classroom. Kursus harus memiliki minimal tiga modul, variasi aktivitas (video, teks, kuis, diskusi), instruksi yang jelas, dan navigasi intuitif.", "outline": ["Course structure: peta modul, alur belajar yang logis, dan rationale urutan", "Modul 1: materi + satu aktivitas + mini quiz untuk cek pemahaman", "Modul 2: materi + aktivitas berbeda dari modul 1, variasi yang genuine", "Modul 3: materi + project atau tugas akhir yang integratif", "Forum diskusi: pertanyaan pemantik yang genuinely mendorong diskusi substantif", "Documentation: screenshot semua komponen dan rationale desain kursus"]}, {"nama": "Interactive Content dengan H5P", "type": "produksi", "typeLabel": "Konten Interaktif", "bobot": "Individual · Min. 3 tipe konten H5P", "konteks": "Variasi tugas — fokus pada produksi konten interaktif yang genuinely berbeda dari konten pasif.", "instruksi": "Buat minimal tiga tipe konten interaktif menggunakan H5P: Interactive Video dengan pertanyaan embedded, Branching Scenario, dan Course Presentation atau Quiz. Semua untuk topik yang sama.", "outline": ["Interactive Video: video + minimal lima pertanyaan embedded di titik-titik kritis konten", "Branching Scenario: minimal tiga percabangan keputusan dengan konsekuensi berbeda", "Quiz atau Course Presentation: minimal 10 soal atau delapan slide interaktif", "Integration plan: bagaimana tiga konten ini membentuk satu learning path yang coherent"]}], "PTP6218": [{"nama": "Rancangan Evaluasi Kurikulum Program Studi (Model CIPP)", "type": "produksi", "typeLabel": "Dokumen Evaluasi", "bobot": "Kelompok · Dokumen evaluasi + instrumen", "konteks": "Tugas MK ini — develop rancangan evaluasi komprehensif menggunakan model CIPP.", "instruksi": "Rancang evaluasi kurikulum untuk satu program studi (bisa TP UNY sendiri sebagai case). Gunakan model CIPP. Sertakan instrumen evaluasi, sampling plan, dan template pelaporan.", "outline": ["Evaluasi Context: relevansi kurikulum dengan kebutuhan stakeholder dan industri saat ini", "Evaluasi Input: sumber daya yang tersedia dibandingkan yang seharusnya dibutuhkan", "Evaluasi Process: implementasi — apakah berjalan sesuai rencana dan apa evidencenya", "Evaluasi Product: outcome lulusan — apakah tujuan kurikulum tercapai?", "Instrumen evaluasi: kuesioner konkret untuk tiap komponen CIPP", "Sampling plan: siapa disurvei, berapa banyak, bagaimana caranya"]}], "PTP6205": [{"nama": "Analisis Komparatif Platform PTJJ", "type": "analisis", "typeLabel": "Analisis Komparatif Platform", "bobot": "Individual · 1200 kata + screenshot", "konteks": "MK sangat relevan untuk lo yang paralel enroll UT — lo punya insider perspective yang bisa jadi advantage.", "instruksi": "Bandingkan dua platform PTJJ (Universitas Terbuka vs. Coursera, atau Open University UK vs. edX). Analisis: model pedagogik, teknologi, pengalaman mahasiswa, dan ekuitas akses. Sertakan rekomendasi.", "outline": ["Deskripsi platform A: model pedagogik, skala, teknologi, biaya akses", "Deskripsi platform B: model pedagogik, skala, teknologi, biaya akses", "Tabel komparasi: dimensi kunci yang terstruktur dan mudah dibaca", "Analisis ekuitas: siapa yang bisa akses, siapa yang tidak, dan mengapa itu penting", "Rekomendasi: apa yang konkret bisa dipelajari Indonesia dari perbandingan ini"]}], "PTP6223": [{"nama": "Pengembangan Modul Pembelajaran (Model 4D)", "type": "produksi", "typeLabel": "Produk Pengembangan Modul", "bobot": "Individual atau berpasangan · Modul 30-50 halaman", "konteks": "Tugas besar MK ini — produce actual modul yang standalone, bisa digunakan tanpa penjelasan tambahan.", "instruksi": "Kembangkan modul pembelajaran menggunakan model 4D (Define, Design, Develop, Disseminate) atau ADDIE. Modul harus: self-instructional, self-contained, stand-alone, adaptive, dan user-friendly.", "outline": ["Define: analisis kebutuhan, analisis peserta didik, analisis materi yang spesifik", "Design: peta kompetensi, tujuan pembelajaran, desain media, strategi instruksional", "Develop: konten modul lengkap — pendahuluan, kegiatan belajar, evaluasi, penutup", "Lembar validasi: kuesioner untuk ahli materi dan ahli media", "Revisi berbasis feedback validasi: dokumentasikan perubahan dan alasannya"]}], "PTP6222": [{"nama": "Desain dan Prototype Alat Permainan Edukatif", "type": "produksi", "typeLabel": "Game Design + Prototype", "bobot": "Kelompok · Prototype fisik + playtest report", "konteks": "Unexpectedly interesting dari sudut pandang systems design — merancang mechanics adalah analog dari merancang sistem instruksional.", "instruksi": "Desain board game atau card game edukatif untuk satu tujuan pembelajaran. Kembangkan dari konsep sampai prototype sampai playtest sampai revisi. Dokumentasikan proses design thinking-nya.", "outline": ["Learning objective: apa konkretnya yang dipelajari pemain dari memainkan game ini", "Game concept: tema, mekanik inti, win condition — dengan justifikasi instruksionalnya", "Komponen game: kartu, papan, token, dice — desain tiap komponen secara detail", "Prototype: buat versi fisik yang benar-benar bisa dimainkan, bukan hanya deskripsi", "Playtest report: test dengan minimal lima orang, dokumentasi feedback yang spesifik", "Revisi: apa yang berubah pasca playtest, mengapa, dan apa dampaknya"]}], "PTP6208": [{"nama": "Performance Analysis Report", "type": "analisis", "typeLabel": "Analisis Kinerja", "bobot": "Kelompok · Laporan + presentasi ke 'klien'", "konteks": "MK ini mensimulasikan konteks konsultan kinerja — outputnya laporan analisis yang actionable di dunia nyata.", "instruksi": "Lakukan performance analysis untuk satu organisasi atau unit fiktif yang punya performance gap. Identifikasi penyebabnya: kurangnya skill (training solution) atau faktor lain (non-training). Buat rekomendasi intervensi.", "outline": ["Performance gap: kondisi saat ini vs. kondisi ideal — seberapa besar dan signifikan?", "Root cause analysis: apakah masalahnya skill, knowledge, motivation, atau environmental?", "Training vs. non-training analysis: cost-benefit comparison yang jujur", "Rekomendasi intervensi: apa yang paling tepat dan mengapa, bukan hanya yang paling familiar", "Implementation plan: tahapan, timeline, resources yang dibutuhkan, success metrics"]}], "PTP6211": [{"nama": "Analisis Curriculum Alignment", "type": "analisis", "typeLabel": "Analisis Sistem", "bobot": "Kelompok · Matriks alignment + narasi", "konteks": "Tugas MK ini fokus pada koherensi internal kurikulum — apakah tujuan, aktivitas, dan asesmen saling mendukung.", "instruksi": "Pilih satu mata pelajaran atau program pelatihan. Analisis alignment antara tujuan kurikulum, strategi pembelajaran, dan sistem asesmen. Identifikasi misalignment yang ada.", "outline": ["Tujuan kurikulum: di level kognitif Bloom mana? konsisten atau inkonsisten?", "Strategi pembelajaran: apakah benar-benar mendukung pencapaian tujuan tersebut?", "Asesmen: apakah mengukur apa yang diajarkan, atau ada yang meleset?", "Matriks alignment 3xN: tujuan × aktivitas × asesmen — buat yang bisa dibaca dengan cepat", "Identifikasi misalignment: di mana gap-nya dan seberapa signifikan dampaknya", "Rekomendasi: cara membangun alignment yang lebih kuat secara konkret"]}], "FIP6202": [{"nama": "Policy Brief: Analisis Kritis Program Merdeka Belajar", "type": "analisis", "typeLabel": "Policy Brief", "bobot": "Individual · 800-1000 kata · Format policy brief", "konteks": "MK ini relevan untuk analisis kritis kebijakan — format policy brief berbeda dari makalah biasa dan lebih applicable.", "instruksi": "Tulis policy brief tentang satu aspek Program Merdeka Belajar (Kampus Merdeka, P5, atau asesmen nasional). Policy brief harus ringkas, berbasis evidence, dan berisi rekomendasi spesifik.", "outline": ["Executive summary: isu, temuan kunci, rekomendasi — satu halaman yang berdiri sendiri", "Latar belakang: konteks kebijakan dan masalah yang ingin diselesaikan", "Analisis: evidence yang mendukung dan yang menentang kebijakan ini secara jujur", "Alternatif: opsi kebijakan lain yang bisa dipertimbangkan dengan trade-off-nya", "Rekomendasi: konkret, feasible secara politik dan fiskal, dengan justifikasi"]}], "MDK6203": [{"nama": "Studi Kasus Manajemen Institusi Pendidikan", "type": "analisis", "typeLabel": "Studi Kasus", "bobot": "Kelompok · Laporan + presentasi", "konteks": "MK paling kurang relevan untuk konteks lo — survive strategically dengan angle yang paling menarik.", "instruksi": "Analisis manajemen satu institusi pendidikan menggunakan fungsi POAC. Identifikasi kekuatan dan kelemahan manajerialnya. Buat tiga rekomendasi perbaikan yang konkret dan feasible.", "outline": ["Planning: apakah institusi punya rencana yang jelas, realistis, dan terukur?", "Organizing: apakah struktur organisasi mendukung pencapaian tujuan?", "Actuating: bagaimana implementasi rencana — motivasi, kepemimpinan, komunikasi", "Controlling: bagaimana monitoring dan evaluasi dilakukan secara ongoing", "Tiga rekomendasi prioritas: konkret, feasible, dengan justifikasi berbasis analisis"]}], "PTP6230": [{"nama": "Multimedia Pembelajaran Interaktif", "type": "produksi", "typeLabel": "Produk Multimedia", "bobot": "Individual · Full multimedia product · Portfolio anchor", "konteks": "Portfolio anchor di sem 5. After Effects + Moho + AI art + TP knowledge = ini adalah convergence point lo.", "instruksi": "Develop multimedia pembelajaran interaktif menggunakan Articulate Storyline, Adobe Animate, atau H5P. Produk harus: ada narasi atau audio, ada visual animasi atau ilustrasi, ada interaktivitas, ada feedback.", "outline": ["Analisis kebutuhan: siapa usernya secara spesifik, apa yang perlu dipelajari", "Flowchart interaktivitas: mapping semua percabangan dan alur secara visual", "Script dan storyboard: visual + audio per scene yang spesifik dan siap produksi", "Produksi di tools pilihan: dokumentasikan prosesnya, bukan hanya hasilnya", "Testing: cek semua branching, audio, dan interaktivitas — zero broken links", "Deliverable: file produk final + production document yang comprehensive"]}], "PTP6333": [{"nama": "Proposal Penelitian Pengembangan Pre-Skripsi", "type": "proposal", "typeLabel": "Proposal R&D", "bobot": "Individual · 25-35 halaman · Viable untuk skripsi", "konteks": "3 SKS, ini adalah starting point skripsi lo. Treat ini sebagai penelitian nyata dari awal, bukan latihan.", "instruksi": "Develop proposal penelitian pengembangan lengkap menggunakan ADDIE-R atau Design-Based Research. Topik harus: ada genuine gap di literatur, feasible dengan resources lo, dan ada output produk nyata.", "outline": ["Bab 1: latar belakang yang kuat — gap apa yang lo isi dan mengapa itu penting", "Bab 2: kajian teori yang solid — fondasi teoritis dengan minimal 15 referensi terindeks", "Bab 3: metode R&D — model pengembangan, prosedur detail, subjek, instrumen, analisis", "Deskripsi produk: spesifikasi awal produk yang akan dikembangkan", "Timeline: kapan tiap fase selesai dengan milestone yang measurable", "Daftar pustaka: minimal 15 jurnal terindeks Scopus atau SINTA 1-2"]}], "PTP6209": [{"nama": "Rancangan Sistem Pembelajaran Adaptif", "type": "produksi", "typeLabel": "Desain Sistem", "bobot": "Kelompok · Dokumen desain + prototype konseptual", "konteks": "MK paling forward-looking di sem 5 — adaptive learning adalah direction yang lo mau bangun.", "instruksi": "Rancang konsep sistem pembelajaran adaptif untuk satu konteks spesifik. Jelaskan: bagaimana data dikumpulkan, algoritma atau rule adaptasi, bagaimana konten beradaptasi, dan bagaimana efektivitas diukur.", "outline": ["Problem: mengapa pembelajaran satu-ukuran-untuk-semua tidak cukup untuk konteks ini", "Data collection: variabel apa yang dikumpulkan dari peserta didik dan bagaimana", "Adaptation logic: rule-based atau AI-based — keputusan adaptasi dibuat berdasarkan apa", "Content variants: bagaimana konten diorganisir untuk mendukung berbagai jalur belajar", "Evaluation framework: bagaimana lo tahu sistem ini berhasil — metrik apa yang digunakan", "Prototype: wireframe atau flowchart sistem yang bisa dikomunikasikan ke orang lain"]}], "PTP6233": [{"nama": "Analisis Difusi Inovasi EdTech di Indonesia", "type": "analisis", "typeLabel": "Analisis Difusi", "bobot": "Individual · 1200 kata + adoption curve", "konteks": "Market analysis dalam bahasa akademik — langsung applicable untuk entrepreneurship track lo.", "instruksi": "Pilih satu inovasi EdTech yang sedang berdifusi di Indonesia. Analisis menggunakan teori Rogers: adoption curve, faktor yang mempercepat atau menghambat difusi, dan strategi untuk memperluas adopsi.", "outline": ["Deskripsi inovasi: apa, siapa yang buat, kapan mulai berdifusi, skala saat ini", "Adoption curve: di mana inovasi ini berada sekarang dan buktinya apa", "Faktor facilitating: relative advantage, compatibility, trialability — masing-masing dengan evidence", "Faktor inhibiting: complexity, observability rendah, resistensi — masing-masing konkret", "Strategi akselerasi: rekomendasi konkret untuk memperluas adopsi ke early majority", "Visualisasi: adoption curve dengan data estimasi atau data riil yang tersedia"]}], "PTP6227": [{"nama": "Produksi Podcast Edukasi", "type": "produksi", "typeLabel": "Produksi Audio", "bobot": "Individual atau berpasangan · 10-15 menit · Full audio", "konteks": "Konektor ke YouTube channel lo yang masih pending — voice, narasi, pacing semuanya dilatih di sini.", "instruksi": "Produksi satu episode podcast edukasi 10-15 menit tentang topik TP yang lo genuinely pedulikan. Bukan kuliah direkam — harus engaging, conversational tapi informatif, dengan struktur yang jelas.", "outline": ["Concept brief: topik, target pendengar, angle yang membedakan dari podcast lain di topik yang sama", "Script atau outline: tidak harus word-for-word, tapi ada struktur yang benar-benar clear", "Recording: minimal noise, decent quality — HP dengan earphone bisa dipakai kalau setting-nya tepat", "Editing: potong dead air, tambah musik intro dan outro, normalize volume", "Shownotes: ringkasan episode, referensi yang disebutkan, dan call to action"]}], "PTP6226": [{"nama": "Evaluasi Formatif Media Pembelajaran", "type": "analisis", "typeLabel": "Evaluasi Media", "bobot": "Individual · Laporan evaluasi + instrumen", "konteks": "Tugas MK ini biasanya evaluasi media yang lo atau teman develop di MK lain — methodological backbone yang critical.", "instruksi": "Lakukan evaluasi formatif terhadap satu media pembelajaran menggunakan triangulasi: expert review, one-to-one user test, dan small group trial. Analisis data dan buat rekomendasi revisi.", "outline": ["Deskripsi media yang dievaluasi: jenis, tujuan, target pengguna", "Expert review: kuesioner validasi ahli materi dan ahli media + analisis hasilnya", "One-to-one trial: observasi dan wawancara dengan 1-3 pengguna nyata", "Small group trial: uji dengan 5-8 orang, kumpulkan data kuantitatif dan kualitatif", "Analisis data: rata-rata, trend, tema kualitatif yang muncul", "Rekomendasi revisi: prioritas 1 (wajib), 2 (penting), 3 (opsional) — dengan justifikasi"]}], "FIP6204": [{"nama": "Analisis Data Penelitian Pendidikan", "type": "analisis", "typeLabel": "Analisis Statistik", "bobot": "Individual · Laporan analisis + file SPSS atau Excel", "konteks": "Wajib untuk research literacy — dan INTJ yang approach-nya sistematis biasanya oke di sini.", "instruksi": "Gunakan dataset penelitian pendidikan (dari OSF atau Kaggle). Lakukan analisis deskriptif dan inferensial. Interpretasikan hasilnya dalam bahasa yang accessible tanpa kehilangan presisi statistik.", "outline": ["Deskripsi dataset: variabel apa, dari mana sumbernya, berapa sampel, apa keterbatasannya", "Statistik deskriptif: mean, median, SD, range, distribusi — dengan visualisasi", "Uji inferensial: t-test atau ANOVA sesuai pertanyaan penelitian yang dipilih", "Interpretasi: apa artinya angka-angka ini secara substantif — bukan hanya 'signifikan p<0.05'", "Minimal dua chart yang komunikatif dan informatif, bukan sekadar dekorasi", "Keterbatasan: apa yang tidak bisa disimpulkan dari analisis ini dan mengapa"]}], "FIP6203": [{"nama": "Comparative Analysis Sistem Pendidikan Dua Negara", "type": "analisis", "typeLabel": "Analisis Komparatif", "bobot": "Kelompok · Laporan 15-20 halaman + presentasi", "konteks": "Menarik untuk system-level analysis — gunakan sebagai benchmark untuk EdTech Indonesia yang lo rencanakan.", "instruksi": "Bandingkan sistem pendidikan dua negara (misal Finlandia dan Indonesia) dalam aspek: kebijakan kurikulum, kualifikasi guru, outcome peserta didik, dan pemanfaatan teknologi. Identifikasi lesson yang bisa diadaptasi.", "outline": ["Konteks: kondisi sosial, ekonomi, dan historis yang relevan dari tiap negara", "Komparasi kebijakan kurikulum: filosofi dan implementasi aktualnya", "Komparasi kualifikasi dan status sosial guru di kedua negara", "Komparasi outcome: PISA, literacy rate, atau indikator relevan lain dengan data terbaru", "Lesson learned: apa yang konkret bisa diadaptasi ke konteks Indonesia — bukan ditiru mentah", "Kritik terhadap pendekatan komparatif: apa keterbatasan dan bahaya dari perbandingan lintas negara"]}]
+,
+  "PEN6201": [
+    {"nama":"Microteaching Berseri: Tiga Sesi Mengajar","type":"praktik","typeLabel":"Praktik Mengajar","bobot":"Individual - 3 sesi - Video analisis diri","konteks":"MK ini adalah lab intensif — mahasiswa mengajar tiga kali dengan feedback dan revisi di setiap sesi.","instruksi":"Lakukan tiga sesi microteaching (10-15 menit per sesi) dengan topik dan strategi berbeda. Rekam setiap sesi, analisis sendiri menggunakan rubrik, identifikasi perkembangan dari sesi 1 ke 3.","outline":["Sesi 1: direct instruction, rekam, self-review dengan rubrik","Sesi 2: ganti ke inquiry atau PBL berdasarkan feedback sesi 1","Sesi 3: kombinasi bebas, tunjukkan improvement konkret","Video analisis: timestamp momen kritis tiap sesi dengan komentar","Refleksi akhir: narasi perkembangan sesi 1 ke 3 secara jujur"]}
+  ],
+  "PTP6241": [
+    {"nama":"Build Web Course Responsif","type":"produksi","typeLabel":"Produk Web","bobot":"Individual - Full web course - Deploy online","konteks":"Output MK ini adalah web pembelajaran yang benar-benar bisa diakses online, bukan prototype.","instruksi":"Develop web course lengkap menggunakan HTML/CSS/JS atau authoring tool. Harus responsif, minimal tiga halaman materi, kuis interaktif, dan navigasi yang intuitif. Deploy ke GitHub Pages atau hosting gratis.","outline":["Wireframe dan sitemap sebelum coding","Tiga halaman materi dengan visual yang strong","Kuis interaktif minimal 5 soal dengan feedback per jawaban","Navigation: breadcrumb atau progress indicator","Deploy: kumpulkan live URL sebagai deliverable"]},
+    {"nama":"UX Audit Web Pembelajaran Existing","type":"analisis","typeLabel":"Analisis UX","bobot":"Individual - 1000 kata + screenshot anotasi","konteks":"Mengkritisi UX web pembelajaran yang sudah ada sebelum membangun sendiri — framing yang paling produktif.","instruksi":"Pilih satu web pembelajaran atau LMS. Lakukan UX audit menggunakan 10 heuristic evaluation Nielsen. Dokumentasikan dengan screenshot beranotasi dan severity rating.","outline":["10 heuristic Nielsen: evaluasi tiap poin dengan contoh konkret","Screenshot anotasi: tandai masalah UX yang spesifik","Severity rating: 0-4 skala Nielsen per masalah","Prioritas perbaikan: mana yang paling critical","Mockup perbaikan: redesain minimal satu elemen bermasalah"]}
+  ],
+  "PTP6342": [
+    {"nama":"Capstone Multimedia Interaktif Lanjutan","type":"produksi","typeLabel":"Produk Multimedia Advanced","bobot":"Individual - Capstone project - Full pipeline","konteks":"3 SKS, semua skill dari sem 3-5 converge di sini. Ini adalah project paling ambitious di seluruh kurikulum TP.","instruksi":"Develop multimedia pembelajaran interaktif lanjutan dengan branching scenario kompleks (min 5 percabangan), animasi custom, narasi audio profesional, dan adaptive feedback. Full pipeline dari concept sampai deliverable.","outline":["Concept document: tujuan, audiens, pendekatan, tools","Flowchart lengkap: semua percabangan dan kondisi","Script dan storyboard: visual dan audio per scene","Produksi: animasi, narasi, interaktivitas — dokumentasikan prosesnya","Testing: semua jalur, zero dead end, zero broken interaction","Deliverable: file produk dan production bible"]}
+  ],
+  "PTP6243": [
+    {"nama":"Facilitation Simulation","type":"praktik","typeLabel":"Praktik Fasilitasi","bobot":"Individual - 20 menit - Video rekaman","konteks":"Public speaking dan facilitation — area yang butuh prep ekstra untuk INTJ introvert tapi genuinely berguna.","instruksi":"Lakukan simulasi fasilitasi pembelajaran 20 menit. Rekam dan submit video. Sertakan refleksi 500 kata: apa yang disiapkan, apa yang berjalan baik, apa yang perlu diperbaiki.","outline":["Opening: engagement technique dalam 2 menit pertama","Content delivery: clear structure, pakai visual aid, pace sesuai","Audience engagement: minimal dua teknik interaksi genuine","Closing: summary memorable dan call to action jelas","Refleksi video: analisis dengan timestamp, jujur, tidak defensif"]}
+  ],
+  "PTP6244": [
+    {"nama":"Animasi Eksplanatif atau Motion Graphic","type":"produksi","typeLabel":"Produksi Animasi","bobot":"Individual - 2-4 menit - Siap publish","konteks":"Konvergensi After Effects, Moho, dan TP knowledge. MK paling natural untuk lo — ini adalah rumah lo.","instruksi":"Produksi animasi eksplanatif atau motion graphic 2-4 menit yang menjelaskan satu konsep pendidikan atau sosial. Kualitas harus siap publish. Full pipeline dari script sampai render final.","outline":["Concept dan script: konsep, narasi engaging, target audiens","Storyboard: tiap scene dengan timing spesifik","Asset production: karakter, background, atau graphic elements","Animation: gerak fluid, timing tepat","Audio: narasi clear, musik appropriate, SFX mendukung","Final render: resolusi tinggi, format MP4"]},
+    {"nama":"Style Guide Animasi Pembelajaran","type":"produksi","typeLabel":"Dokumen Desain","bobot":"Individual - Dokumen dan contoh aplikasi","konteks":"Develop sistem visual konsisten untuk seri animasi — skill yang sangat applicable untuk content creator.","instruksi":"Develop style guide lengkap untuk satu seri animasi pembelajaran: palet warna, tipografi, karakter design sheet, motion principles, dan tone suara. Sertakan contoh aplikasi dalam dua scene pendek.","outline":["Brand brief: tujuan seri, audiens, personality","Color palette dengan psychological rationale","Typography: font pilihan dan hierarchy","Character atau graphic system jika ada karakter","Motion principles: easing, pace, transisi","Dua scene pendek sebagai contoh aplikasi"]}
+  ],
+  "PTP6245": [
+    {"nama":"Visual Identity System untuk Program Pembelajaran","type":"produksi","typeLabel":"Produk DKV Instruksional","bobot":"Individual - Identity system lengkap - Portofolio grade","konteks":"Background DKV lo adalah expertise genuine di MK ini. Orang lain belajar dari nol, lo datang dengan pengalaman nyata.","instruksi":"Develop visual identity system lengkap untuk satu program atau platform pembelajaran fiktif. Output: logo, color system, typography, icon set, dan implementasi dalam minimal tiga media.","outline":["Brand strategy: positioning, values, personality program","Logo: minimal tiga variasi dengan clear space rule","Color system: primary, secondary, neutral dengan accessibility check","Typography: font pair, hierarchy, usage guide","Icon set: minimal 10 icon yang konsisten secara gaya","Implementasi: cover modul, slide template 16:9, banner web"]}
+  ],
+  "PTP6346": [
+    {"nama":"Sistem Instruksional Skala Organisasi","type":"produksi","typeLabel":"Produk Sistem Instruksional","bobot":"Kelompok - Dokumen sistem dan evaluasi Kirkpatrick L1-4","konteks":"3 SKS, instructional design dalam skala yang paling realistic dengan dunia kerja. Kirkpatrick level 4 adalah yang paling jarang diukur tapi paling valuable.","instruksi":"Develop sistem instruksional lengkap untuk satu organisasi fiktif: dari TNA sampai implementasi sampai evaluasi dampak. Gunakan framework HPT dan evaluasi Kirkpatrick level 1-4.","outline":["TNA: performance gap, root cause, keputusan training vs non-training","Design: tujuan sistem, komponen instruksional, delivery strategy","Development: prototype minimal satu komponen","Implementation plan: logistik, timeline, budget, risk mitigation","Evaluasi L1-L4: instrumen konkret untuk tiap level Kirkpatrick"]}
+  ],
+  "PTP6247": [
+    {"nama":"Training System dengan ROI Analysis","type":"produksi","typeLabel":"Dokumen Training dan ROI","bobot":"Kelompok - TDD dan ROI calculation","konteks":"ROI analysis untuk training adalah skill langka yang banyak dicari. Kalau bisa tunjukkan return terukur dari training yang lo desain, itu differensiasi yang kuat.","instruksi":"Develop training system untuk satu organisasi dan hitung proyeksi ROI menggunakan Phillips ROI Methodology. Tunjukkan bahwa training yang lo desain secara finansial justified.","outline":["Training Design Document lengkap","Cost analysis: semua biaya direct dan indirect","Benefit analysis: proyeksi manfaat yang bisa dimonetisasi","ROI calculation: (benefit - cost) / cost x 100%","Intangible benefits: manfaat non-finansial yang tetap valuable","Sensitivity analysis: best, expected, dan worst case scenario"]}
+  ],
+  "PTP6248": [
+    {"nama":"Mobile Learning Prototype","type":"produksi","typeLabel":"Produk Mobile Learning","bobot":"Individual atau berpasangan - Prototype dan usability test","konteks":"70%+ akses internet Indonesia via smartphone. MK ini paling aligned dengan arah platform digital lo.","instruksi":"Develop prototype mobile learning untuk satu topik menggunakan Figma atau authoring tool mobile. Lakukan usability testing dengan minimal 5 pengguna.","outline":["User research: siapa penggunanya, konteks penggunaan mobile","Information architecture: struktur konten untuk layar kecil","UI Design: mobile-first, thumb-friendly, readable tanpa zoom","Microlearning: pecah konten jadi unit 5-10 menit","Prototype interaktif di Figma atau build di tool mobile","Usability test: 5 pengguna, task-based, dokumentasi temuan","Iteration: minimal satu siklus perbaikan dari temuan"]},
+    {"nama":"Analisis Komparatif Platform Mobile Learning","type":"analisis","typeLabel":"Analisis Mobile UX","bobot":"Individual - 1000 kata dan screenshot","konteks":"Analisis kritis sebelum membangun sendiri — pola yang selalu efektif untuk menghasilkan output yang lebih informed.","instruksi":"Bandingkan dua aplikasi mobile learning (Duolingo vs Babbel, atau Ruangguru vs Zenius). Analisis UX, pendekatan instruksional, dan efektivitas engagement-nya.","outline":["UX comparison: navigation, onboarding, visual design","Instructional approach: teori belajar apa yang mendasari desain","Engagement mechanics: gamification dan streak — efektif atau manipulatif?","Aksesibilitas: offline mode, ukuran app, konsumsi data","Rekomendasi untuk desain lo sendiri berdasarkan perbandingan ini"]}
+  ],
+  "PTP6349": [
+    {"nama":"Seri Konten Edukatif Multi-Platform","type":"produksi","typeLabel":"Produksi Konten Penyiaran","bobot":"Individual - Seri 3 episode - Multi-format","konteks":"3 SKS dan ini adalah bridge langsung ke YouTube channel lo. Anggap ini momentum yang finally dipaksakan secara akademik.","instruksi":"Produksi satu seri konten edukatif minimal tiga episode dalam format YouTube atau podcast. Tiap episode punya angle berbeda tapi tema konsisten. Sertakan analytics plan dan audience strategy.","outline":["Content strategy: niche, target audiens, differentiator","Episode 1: establish tone, format, dan value proposition","Episode 2: deep dive dengan improvement dari ep 1","Episode 3: format yang mendorong interaksi atau diskusi","Thumbnail dan SEO: judul, deskripsi, tag strategis untuk YouTube","Analytics review: retention, CTR, engagement metric pasca publish","Audience strategy: langkah konkret grow dari 0, bukan teori"]}
+  ]
+};
+const DRIVE={"PTP6201": "https://drive.google.com/drive/folders/10TcW1G9SodXTg9TbPhO-I-oYezdABLiE", "PTP6204": "https://drive.google.com/drive/folders/1oyMCj4BqzX63xKqmTaJTgDEM9pFMvFjj", "MDK6201": "https://drive.google.com/drive/folders/13KpT3z80D_UdeJ6hxyRm0Li-tTirtZfx", "PTP6202": "https://drive.google.com/drive/folders/1sOakye3l-zAhIE32oV9IZRFpL5ISbu5D", "MKU6212": "https://drive.google.com/drive/folders/1iYjVwBlzgQKx6JS4f51Ehm3rmChfaogY", "PTP6207": "https://drive.google.com/drive/folders/1IGx_vBP_vjWNTZHGCoeMiXRGl7nUSVdK", "PTP6203": "https://drive.google.com/drive/folders/154UfO2VBplzcuodjRn55Vn3xkNWFayIu", "MDK6202": "https://drive.google.com/drive/folders/19Gs7oMvw84LuaMobQhF6P3CGZ9abim6m", "MKU6218": "https://drive.google.com/drive/folders/1al7dvWqvTGU66wZU6IXru953MA9W8cUU", "MKU6201": "https://drive.google.com/drive/folders/1zcIGiSBXX-D21-1CnBMlo3_iiAmEprcA", "MKU6207": "https://drive.google.com/drive/folders/1diquP5uGVUI9CKFKeq42jqhdDZ_12crq", "FIP6201": "https://drive.google.com/drive/folders/1p2iLUnp4UkCngDRIpQxwHOMg6OwWiULU", "MDK6204": "https://drive.google.com/drive/folders/1ytKHe9pOX53OuqZ2EEz8ihzDF-d4Gu60", "PTP6219": "https://drive.google.com/drive/folders/1YdWotQbnazkmZDi3UGvBhp31IKCCUanK", "MKU6210": "https://drive.google.com/drive/folders/1V5s50taCsPx460TE1dzfaQ1bqbqX2K91", "PTP6213": "https://drive.google.com/drive/folders/1uykHENUeXi0ev96_z5syvkAJR2PqARH8", "PTP6212": "https://drive.google.com/drive/folders/182uwzVSNK3f2S3jJuRs1RSKYcRfH1K62", "PTP6206": "https://drive.google.com/drive/folders/1l9lXUK3rYEMx2AEQ_YuZcyvc5BUhkXKW", "PTP6231": "https://drive.google.com/drive/folders/1lfCPW4FCMxOy6JlSEIN6Tr2YsLdk9HuR", "PTP6220": "https://drive.google.com/drive/folders/10WlEt7QOCDkrR35PQYw87IWlQufQIVX-", "MKU6208": "https://drive.google.com/drive/folders/1HwewHj4w7xRqcVIwXsCOB7fD4EGWP6De", "MKU6209": "https://drive.google.com/drive/folders/1Y2Inu2v5BDLkN5LsVcsuVl0nTmYcYY4x", "PTP6214": "https://drive.google.com/drive/folders/1khKjFRnUVV0gER1RdSGwgfzgjqlJ4meH", "PTP6215": "https://drive.google.com/drive/folders/1eCmouAmrsyxywq1oFrz3spgHq5lXDw4W", "PTP6232": "https://drive.google.com/drive/folders/1CGCJdK85fj1076hKPZK6gd5WV6RESD1T", "PTP6221": "https://drive.google.com/drive/folders/1GOFUve5Tyo4duPg9l5FDgn6FwcDca8Mq", "PTP6310": "https://drive.google.com/drive/folders/1uX4wGgOTFKfVaRBHcCaxRtKvp2DYwq6Y", "PTP6217": "https://drive.google.com/drive/folders/1LFoKkvEICoZXfsOM-alX6aMCmrGOQqyR", "MKU6213": "https://drive.google.com/drive/folders/1B3TsdNL948xyQ0WNT9frP4MOmZ6yg1vg", "PTP6225": "https://drive.google.com/drive/folders/1tDgSonPSgxTlgRptIaRdV6103_HYM2Xo", "PTP6216": "https://drive.google.com/drive/folders/1g2We8likDI655v2X0vPzj7dVcIgLpf-6", "PTP6234": "https://drive.google.com/drive/folders/1-M1YTHrMBBRk0_ci-JMEk9tolhfAEafx", "PTP6329": "https://drive.google.com/drive/folders/1fNbdxzoTUeSEoa9KByqb0Vvry_HGG5vs", "PTP6228": "https://drive.google.com/drive/folders/1JuXRtEewNiKxdBx8rokyTAmVTLHqaTeZ", "PTP6224": "https://drive.google.com/drive/folders/1AMyZ2C2Hs-qcIrrUTewkViaie7PGZWI0", "PTP6218": "https://drive.google.com/drive/folders/1QBeSlvWHnoZgSX1oQeZuYlVc1osOvEXz", "PTP6205": "https://drive.google.com/drive/folders/1nubOQTuoBLDYmo8F_qCynkkVBacfRa_z", "PTP6223": "https://drive.google.com/drive/folders/1Gavzer-wFANlNFu9iHw91iPJE6AnngLs", "PTP6222": "https://drive.google.com/drive/folders/1hXkMqGDdOcp1Ivuwaan3dtn72iz5RXlg", "PTP6208": "https://drive.google.com/drive/folders/1COdPp-jKRKEt2TG5ybc0co9JMHPQqU66", "PTP6211": "https://drive.google.com/drive/folders/1cDJaZDNxXdGCchj9Grqc9ltZi1r9lvC0", "FIP6202": "https://drive.google.com/drive/folders/1k_ngzRq9NK_5YmM1Z756InPIw_1HeYRO", "MDK6203": "https://drive.google.com/drive/folders/16bBDqba7heI-4X7XY_9xQjTHV1SMttlb", "PTP6230": "https://drive.google.com/drive/folders/1nlVleCKtYVKEd-ML50nzrqPk4nWml3o6", "PTP6333": "https://drive.google.com/drive/folders/1kFJyJQPCpx-Wskh3qi3Y2sdhCGEHuxSx", "PTP6209": "https://drive.google.com/drive/folders/1B209gpFXdhc1UVNe-ilsEEJuGmULNpfS", "PTP6233": "https://drive.google.com/drive/folders/1-hHQgvUb1rO_39NmjyAdAirF6gz91pnM", "PTP6227": "https://drive.google.com/drive/folders/1_p1qEx5drulns8oGnc16B_9k7FV0NUzl",
+  "PTP6226": "https://drive.google.com/drive/folders/1dsfoyK8e3FRrqeLfSp1K95mTXS1Pojso",
+  "FIP6204": "https://drive.google.com/drive/folders/1BbJXq2-nsTwKgriT34ueXL-nyBrIRM7I",
+  "FIP6203": "https://drive.google.com/drive/folders/18BDwcMD0o-oR4-OsUD1dtIxB7j-oXgtN",
+  "PEN6201": "https://drive.google.com/drive/folders/1vBVgC1ZkTD6LCN-_MESdMxrKPtZz19RN",
+  "PTP6241": "https://drive.google.com/drive/folders/1Ni62MvNnteW3Y9j-KSKJ82X-sAsdo1s5",
+  "PTP6342": "https://drive.google.com/drive/folders/1dFwU7CzDhrLHBtxeSyFRvXagGrQ8YwqL",
+  "PTP6243": "https://drive.google.com/drive/folders/1Ugq3adQN1Mu5GMWERycD7VOZ1Zmz-ry8",
+  "PTP6244": "https://drive.google.com/drive/folders/1Rdt4A-oKmtRO17ObDlBmPwK63mZVyzAj",
+  "PTP6245": "https://drive.google.com/drive/folders/1N23Tadyetx09EIuN6YrOghTjVAVs43Vk",
+  "PTP6346": "https://drive.google.com/drive/folders/1OR1_zl8i0xFZC75r139DuTEkorTOO3al",
+  "PTP6247": "https://drive.google.com/drive/folders/18Eq4D9Y7fuWv5RnHoeezgpyy_iuOIcuV",
+  "PTP6248": "https://drive.google.com/drive/folders/1UiJFlN_algMKQPbi3YwUn0IdkAd9jM8A",
+  "PTP6349": "https://drive.google.com/drive/folders/1LcklJLhnxZfIoHTYdLOXf-CyeB-TXOvI"};
+const RAW=[
+[1,"PTP6201","Dasar-Dasar Teknologi Pendidikan","2 SKS","Fondasi epistemologi TP: definisi, domain AECT (desain, pengembangan, pemanfaatan, pengelolaan, evaluasi), sejarah, dan profil lulusan.","Kajian konseptual berat — baca, diskusi, refleksi tentang apa itu TP sebagai disiplin.","Esai konseptual, presentasi domain TP, analisis literatur.","high",4,"teoritis","Instalasi OS untuk pikiran lo. INTJ bakal suka karena full konseptual — tapi siap diskusi kelas yang sering terasa dangkal. Bangun mental model sendiri, jangan tunggu dosen."],
+[1,"PTP6204","Teori Belajar dan Pembelajaran","2 SKS","Behaviorisme, kognitivisme, konstruktivisme, teori belajar modern — dari Skinner sampai Vygotsky sampai connectivism.","Kajian mendalam teori-teori besar psikologi pendidikan dan implikasinya pada desain pembelajaran.","Review jurnal, komparasi teori, presentasi kelompok.","high",5,"teoritis","MK paling rewarding di sem 1. Lo akan temuin koneksi ke filsafat yang lo suka — konstruktivisme, epistemologi, Vygotsky. Ini bukan sekadar teori belajar; ini cara pandang terhadap pengetahuan."],
+[1,"MDK6201","Ilmu Pendidikan","2 SKS","Pendidikan sebagai ilmu: ontologi, epistemologi, dan aksiologi pendidikan.","Sangat filosofis dan konseptual — pendidikan dipertanyakan dari dasarnya.","Esai filosofis, diskusi panel.","high",4,"teoritis","Overlap dengan filsafat yang lo minati. Gunakan tugas esai untuk eksplorasi sudut pandang yang genuinely lo pikirkan — bukan sekadar summarize textbook."],
+[1,"PTP6202","Pengembangan Kurikulum","2 SKS","Teori dan praktik perancangan kurikulum: model Tyler, Taba, Beauchamp — sampai Merdeka Belajar.","Analisis komponen kurikulum, evaluasi dokumen kurikulum existing.","Rancang mini-kurikulum, analisis kritis kurikulum sekolah.","high",4,"sistem","Sistematis dan terstruktur — cocok buat karakter lo yang suka breakdown sistem besar. Tugas biasanya kerja kelompok, manage ekspektasi standar output dari awal."],
+[1,"MKU6212","Transformasi Digital","2 SKS","Literasi digital, teknologi disruptif, dan dampaknya pada masyarakat — AI, big data, IoT.","Analisis kasus transformasi digital, digital project sederhana.","Analisis kasus, mini digital project.","high",4,"digital","Salah satu MKU paling relevan. Lo sudah ahead secara background — gunakan ini untuk eksplorasi kaitan AI dan pendidikan kritis, bukan sekadar fulfill requirement."],
+[1,"PTP6207","Belajar Mandiri","2 SKS","Self-regulated learning: strategi metakognisi, manajemen diri, perencanaan belajar.","Lo belajar tentang cara belajar yang efektif — literally.","Learning journal, self-assessment portofolio, refleksi mingguan.","high",3,"teoritis","INTJ naturally sudah self-directed — ini formalisasi dari apa yang lo sudah lakukan. Tugas refleksi bisa terasa redundan. Anggap sebagai forced documentation untuk standar akademik."],
+[1,"PTP6203","Komunikasi Pendidikan","2 SKS","Teori komunikasi (Shannon-Weaver, Berlo) diaplikasikan ke konteks belajar-mengajar.","Noise, feedback, channel, efektivitas pesan instruksional.","Analisis kasus komunikasi, desain skenario komunikasi efektif.","mid",3,"teoritis","Foundation dari semua MK media nanti. Bukan yang paling exciting, tapi kerangkanya akan lo pakai terus — terutama saat desain pesan visual di sem 3."],
+[1,"MDK6202","Psikologi Pendidikan","2 SKS","Psikologi perkembangan, motivasi, kecerdasan, gaya belajar — Piaget, Gardner, Maslow.","Teori perkembangan dan implikasinya pada desain pembelajaran.","Studi kasus, analisis motivasi belajar.","mid",3,"teoritis","Menarik tapi bisa terasa terlalu basic. Push ke literatur tambahan — ada koneksi ke cognitive science dan neuroeducation yang jauh lebih dalam dari silabus."],
+[1,"MKU6218","Pendidikan Inklusi","2 SKS","Pendidikan untuk semua: disabilitas, keberagaman, Universal Design for Learning.","Konsep UDL, aksesibilitas, diferensiasi.","Observasi, desain aktivitas inklusif.","mid",3,"teoritis","Relevan kalau lo mau desain platform — aksesibilitas adalah standar, bukan fitur tambahan. Tangkap angle UDL sebagai prinsip desain, bukan sekadar regulasi."],
+[1,"MKU6201","Pendidikan Agama","2 SKS","Mata kuliah universitas wajib — studi keagamaan sesuai pilihan.","Esai nilai-nilai, diskusi kontekstual.","Esai, presentasi.","low",2,"wajib","MK wajib universal. Bukan terrain intelektual lo. Survive with minimal damage ke GPA."],
+[1,"MKU6207","Pendidikan Kewarganegaraan","2 SKS","Nilai-nilai kebangsaan, demokrasi, hak asasi manusia.","Diskusi kebijakan, analisis isu nasional.","Makalah, presentasi isu kontemporer.","mid",2,"wajib","Bisa menarik kalau di-framing sebagai analisis kritis — sistem demokrasi, korupsi struktural, reproduksi kekuasaan. Perspektif Freire relevan di sini."],
+[2,"FIP6201","Filsafat Pendidikan","2 SKS","Idealisme, realisme, pragmatisme, eksistensialisme — dan implikasinya pada teori dan praktik pendidikan.","Diskusi filosofis mendalam, analisis teks primer.","Esai kritis, jurnal reflektif.","high",5,"teoritis","THIS. Ini adalah salah satu MK terbaik yang akan lo temui di seluruh studi. INTJ dengan interest filsafat + tiga filosofi inti lo semuanya ada di sini. Jangan main-main."],
+[2,"MDK6204","Sosiologi dan Antropologi Pendidikan","2 SKS","Pendidikan dalam konteks sosial-budaya — Bourdieu, Freire, Willis.","Etnografi mini, analisis fenomena sosial-pendidikan.","Observasi lapangan, analisis kultural.","high",4,"teoritis","Freire — Pedagogy of the Oppressed ada di sini secara eksplisit. Landasan intelektual untuk platform edukasi kritis lo."],
+[2,"PTP6219","Penulisan Karya Ilmiah","2 SKS","Metodologi penulisan akademik: struktur IMRaD, sitasi APA, penghindaran plagiarisme.","Workshop penulisan, peer review iteratif.","Draft paper ilmiah, revisi berulang.","high",4,"riset","Investasi jangka panjang. Kemampuan nulis akademik solid = skripsi lebih mulus, portfolio lebih kuat."],
+[2,"MKU6210","Bahasa Inggris","2 SKS","Academic English: reading, writing, presentasi dalam konteks akademik.","Summary jurnal internasional, academic writing.","Paper berbahasa Inggris, presentasi.","high",4,"wajib","Lo sedang ngejar English fluency — ini ladang praktek gratis. Volunteer untuk semua presentasi, push lebih dari minimum."],
+[2,"PTP6213","Media Pendidikan","2 SKS","Klasifikasi media, teori kerucut pengalaman Dale, pemilihan dan pemanfaatan media.","Analisis media existing, mapping ke tujuan pembelajaran.","Review media, rancangan penggunaan media.","mid",3,"media","Foundation sebelum semua MK produksi media. Lo mulai lihat konektor antara DKV dan TP di sini — tapi masih teoritis."],
+[2,"PTP6212","Strategi Pembelajaran","2 SKS","Inquiry, problem-based learning, cooperative learning, flipped classroom.","Analisis konteks, pilih strategi, evaluasi efektivitas.","Lesson plan, microteaching.","low",3,"praktik","Ada microteaching — lo harus tampil ngajar di depan teman. INTJ introvert perlu prep mental ekstra untuk ini."],
+[2,"PTP6206","Perkembangan dan Karakteristik Peserta Belajar","2 SKS","Perkembangan kognitif, afektif, psikomotor dari anak hingga dewasa. Andragogi.","Piaget, Erikson, Kohlberg.","Analisis kasus perkembangan, studi literatur.","mid",3,"teoritis","Framing ini sebagai UX research — lo tidak bisa desain media atau platform tanpa ngerti siapa penggunamu."],
+[2,"PTP6231","Manajemen Sumber Belajar","2 SKS","Pengelolaan sumber belajar: manusia, materi, alat, metode, lingkungan.","Resource management dalam konteks pendidikan.","Analisis sumber belajar, proposal pengelolaan.","mid",3,"sistem","Lebih manajerial. Systems thinking lo berguna di sini tapi bukan yang paling stimulating. Necessary groundwork."],
+[2,"PTP6220","Pengelolaan Pembelajaran","2 SKS","Manajemen kelas, dinamika kelompok, iklim belajar.","Teori dan studi kasus pengelolaan kelas.","Observasi kelas, rancangan pengelolaan.","low",2,"praktik","Less exciting — treat as technical competency yang perlu dicapai, bukan area untuk bersinar."],
+[2,"MKU6208","Pancasila","2 SKS","Ideologi negara, nilai-nilai Pancasila secara historis dan kontekstual.","Kajian ideologis formal.","Esai, presentasi.","low",2,"wajib","Survive. Minimal damage ke GPA."],
+[2,"MKU6209","Bahasa Indonesia","2 SKS","Penulisan akademik, tata bahasa baku, EYD.","Karya tulis ilmiah, kalimat efektif.","Makalah akademik.","mid",3,"wajib","Underrated. Kemampuan menulis yang baik = nilai tambah di semua MK lain. Invest di sini."],
+[3,"PTP6214","Desain Pesan Pembelajaran","2 SKS","Prinsip visual design untuk komunikasi instruksional: tipografi, layout, warna, gestalt.","Visual hierarchy, legibility, kontras, proximity — diterapkan ke media belajar.","Desain materi visual pembelajaran, peer critique.","high",5,"creative","Ini surganya lo. DKV background = outperform mayoritas teman sekelas. Jadikan ini showcase karya."],
+[3,"PTP6215","Desain Sistem Pembelajaran","2 SKS","Model ADDIE, Dick & Carey, IDI — dari analisis kebutuhan sampai evaluasi produk.","Instructional design sebagai proses sistematis end-to-end.","Dokumen desain instruksional lengkap: analisis, desain, prototype.","high",5,"sistem","Core skill TP. Sistematis, terstruktur, logic-driven. INTJ dengan systems thinking = ini adalah rumah lo."],
+[3,"PTP6232","Pedagogi Kritis","2 SKS","Freire, Giroux, Apple — pendidikan sebagai praktik pembebasan dan kritik terhadap reproduksi kultural.","Analisis power structures dalam institusi pendidikan.","Esai kritis, analisis teks Freire, posisi paper.","high",5,"teoritis","Ini kompas intelektual lo untuk seluruh studi. Pedagogy of the Oppressed adalah core reading."],
+[3,"PTP6221","Penulisan Naskah Media","2 SKS","Scriptwriting untuk media pembelajaran: video, audio, animasi, e-learning.","Struktur narasi instruksional, storyboard, treatment.","Naskah video pembelajaran, storyboard animasi.","high",5,"creative","Langsung connected ke After Effects dan motion graphic skill lo. Ini bukan teoritis — ini produksi."],
+[3,"PTP6310","Metode Penelitian Pendidikan","3 SKS","Paradigma kuantitatif dan kualitatif, desain penelitian, instrumen, analisis data.","Riset sebagai proses sistematis.","Proposal penelitian mini, review jurnal, analisis data.","high",4,"riset","3 SKS, lebih demanding. Research literacy adalah non-negotiable. Basis untuk skripsi."],
+[3,"PTP6217","Desain Sistem Kepelatihan","2 SKS","ISD untuk konteks non-formal — training needs analysis, performance improvement.","Desain program training korporat dan vokasional.","Training design document, evaluasi Kirkpatrick.","high",4,"sistem","Bridge TP ke dunia kerja. Model Kirkpatrick adalah bahasa yang dipakai industri."],
+[3,"MKU6213","Kreativitas, Inovasi, dan Kewirausahaan TP","2 SKS","Design thinking, inovasi sosial, model bisnis pendidikan.","Business model canvas, prototyping, pitching.","Business plan untuk produk atau layanan TP.","high",4,"digital","Directly aligned dengan rencana entrepreneurship digital lo. Bawa ide real ke tugas."],
+[3,"PTP6225","Penilaian Pembelajaran","2 SKS","Asesmen formatif dan sumatif, rubrik, authentic assessment, feedback loop.","Desain alat ukur, analisis butir soal.","Instrumen asesmen, analisis validitas.","mid",3,"sistem","Technically important untuk jadi instructional designer kompeten. Asesmen adalah bagian dari ADDIE."],
+[3,"PTP6216","Model-Model Pembelajaran","2 SKS","Taksonomi model pembelajaran: discovery, inquiry, project-based, game-based.","Komparasi model, analisis kesesuaian konteks.","Analisis model, rancangan implementasi.","mid",3,"teoritis","Menarik sebagai kumpulan patterns. Bisa repetitif kalau dosennya surface-level. Push ke depth sendiri."],
+[3,"PTP6234","Etika Profesi Teknologi Pendidikan","2 SKS","Standar profesi TP, etika instruksional, hak cipta, tanggung jawab profesional.","Kode etik AECT, analisis kasus etika.","Analisis kasus, posisi paper.","mid",3,"teoritis","Untuk lo yang mau build platform — copyright, data privacy, ethical AI adalah hal nyata."],
+[4,"PTP6329","Pengembangan Media Video Pembelajaran","3 SKS","Produksi video instruksional: pre-production, shooting, editing, color grading.","Full video production pipeline untuk keperluan pendidikan.","Produksi video pembelajaran end-to-end — project besar.","high",5,"creative","After Effects background lo sangat relevan. 3 SKS = scope project lebih besar. Showreel material."],
+[4,"PTP6228","Pengembangan Media Grafis Pembelajaran","2 SKS","Produksi media visual: infografis, poster, komik edukatif, diagram instruksional.","Praktikum desain — output adalah poinnya.","Produksi media grafis, peer critique.","high",5,"creative","DKV background = unfair advantage. Push standar kualitas lo lebih tinggi dan build portfolio."],
+[4,"PTP6224","Pengembangan E-Learning","2 SKS","LMS (Moodle, Canvas), desain kursus online, SCORM, interactive content.","Develop kursus e-learning end-to-end.","Build e-learning course di LMS, create interactive content dengan Articulate atau H5P.","high",5,"digital","Core technical skill untuk platform edukasi digital. Belajar melebihi apa yang diajarkan."],
+[4,"PTP6218","Evaluasi Kurikulum","2 SKS","Model evaluasi kurikulum: CIPP, Stake, Scriven. Evaluasi program skala besar.","Desain evaluasi, pengambilan keputusan berbasis data.","Rancangan evaluasi kurikulum, analisis data.","high",4,"sistem","Data-driven. Skill yang dibutuhkan kalau lo mau pitch educational product ke institusi."],
+[4,"PTP6205","Pendidikan Terbuka dan Jarak Jauh","2 SKS","Model PTJJ, OER, MOOCs, desain pembelajaran untuk konteks jarak jauh.","Analisis platform PTJJ, rancangan kursus jarak jauh.","Analisis platform, rancangan kursus online.","high",4,"digital","Lo juga paralel enroll UT — jadikan pengalaman langsung itu sebagai case study."],
+[4,"PTP6223","Pengembangan Bahan Ajar","2 SKS","Produksi modul, LKS, jobsheet, buku ajar — standar BNSP.","Systematic content development dari analisis hingga revisi.","Modul lengkap — analisis kebutuhan sampai uji coba.","mid",3,"sistem","Heavy tapi structured. Output portofolio yang viable. Kerjain ini serius."],
+[4,"PTP6222","Pengembangan Alat Permainan Edukatif","2 SKS","Game-based learning, gamification, prototyping game edukasi.","Dari konsep ke prototype ke playtest ke revisi.","Develop board game atau card game edukatif.","mid",3,"creative","INTJ yang suka systems design akan enjoy merancang mechanics. Banyak kerja tangan dan kelompok."],
+[4,"PTP6208","Teknologi Kinerja","2 SKS","Human Performance Technology: gap analysis, performance improvement, non-training solutions.","Diagnosis masalah kinerja ke solusi sistemik.","Performance analysis report, rancangan intervensi.","mid",3,"sistem","Language yang dipakai corporate dan HR. Vocabulary yang dibutuhkan kalau target lo adalah platform untuk organisasi."],
+[4,"PTP6211","Kurikulum dan Pembelajaran","2 SKS","Integrasi desain kurikulum dengan strategi pembelajaran — curriculum alignment.","Analisis keterkaitan kurikulum-instruksi-asesmen.","Analisis alignment, rancangan learning sequence.","mid",3,"sistem","Advanced version dari Pengembangan Kurikulum sem 1. Lebih nuanced, lebih applicable."],
+[4,"FIP6202","Inovasi Pendidikan Nasional","2 SKS","Kebijakan pendidikan nasional, reformasi, Program Merdeka Belajar.","Analisis kebijakan, kritik implementasi.","Policy brief, presentasi analisis kebijakan.","mid",3,"teoritis","Menarik kalau di-framing sebagai analisis kritis. Perspektif pedagogi kritis Freire sangat berguna."],
+[4,"MDK6203","Manajemen Pendidikan","2 SKS","Fungsi manajemen dalam konteks institusi pendidikan — POAC.","Studi kasus manajemen institusi.","Studi kasus, proposal program.","low",2,"sistem","Paling weak untuk konteks lo. Ambil angle managing your own operation. Survive strategically."],
+[5,"PTP6230","Pengembangan Multimedia Pembelajaran","2 SKS","Integrasi audio, visual, teks, interaktivitas — Adobe Animate, Articulate Storyline, H5P.","Develop multimedia pembelajaran interaktif end-to-end.","Multimedia pembelajaran interaktif — project besar.","high",5,"creative","Portfolio anchor di sem 5. After Effects + Moho + AI art jadi multimedia instruksional."],
+[5,"PTP6333","Metode Penelitian Teknologi Pendidikan","3 SKS","R&D sebagai metode khas TP: ADDIE-R, Design-Based Research, 4D.","Pengembangan instrumen, validasi ahli, uji coba produk.","Proposal penelitian pengembangan yang viable untuk skripsi.","high",4,"riset","3 SKS, essentially pre-skripsi. Mulai cari topik skripsi dari semester ini, bukan tunggu semester 7."],
+[5,"PTP6209","Desain Pembelajaran Fleksibel","2 SKS","Hybrid learning, personalized learning, adaptive learning systems.","Desain untuk konteks yang beragam dan tidak linear.","Rancangan sistem pembelajaran adaptif.","high",4,"digital","Future of EdTech. Directly relevant ke platform digital yang lo mau build."],
+[5,"PTP6233","Difusi Inovasi Pendidikan","2 SKS","Teori Rogers tentang difusi inovasi, adoption curve, faktor penghambat adopsi teknologi.","Kasus-kasus difusi teknologi dalam pendidikan.","Analisis kasus difusi, rancangan strategi adopsi.","high",4,"digital","Marketing theory untuk pendidikan. Langsung relevan untuk entrepreneurship track lo."],
+[5,"PTP6227","Pengembangan Media Audio Pembelajaran","2 SKS","Produksi podcast edukasi, audio book, radio pendidikan.","Recording, editing audio, scripting narasi.","Produksi konten audio instruksional.","mid",3,"creative","Konektor ke YouTube channel lo yang masih pending — voice, narasi, pacing dilatih di sini."],
+[5,"PTP6226","Evaluasi Media Pembelajaran","2 SKS","Framework evaluasi media: validasi ahli, uji coba pengguna, analisis efektivitas.","Kuesioner, wawancara, analisis statistik sederhana.","Evaluasi media yang sebelumnya dikembangkan.","mid",3,"riset","Methodological backbone untuk semua produk yang lo kembangkan."],
+[5,"FIP6204","Statistika","2 SKS","Statistika deskriptif dan inferensial — mean, SD, t-test, ANOVA, korelasi.","Analisis data menggunakan SPSS atau Excel.","Analisis data, interpretasi hasil.","mid",3,"riset","Wajib untuk penelitian. Ngerti underlying logic tiap uji statistik — jangan hanya klik-klik SPSS."],
+[5,"FIP6203","Pendidikan Komparatif","2 SKS","Perbandingan sistem pendidikan antar negara — Finlandia, Korea, Singapura, Amerika.","Analisis kebijakan, outcome, dan konteks budaya.","Comparative analysis report.","mid",3,"teoritis","Menarik untuk system-level analysis. Benchmark: apa yang bisa dipelajari dari model Finlandia untuk EdTech Indonesia?"],
+
+  // ── SEMESTER 6 ADVANCE ──────────────────────────────────────
+  [6,"PEN6201","Pembelajaran Micro","2 SKS","Praktik mengajar dalam skala mikro: teknik penyampaian, pengelolaan waktu, dan feedback instruksional dalam sesi pendek terkontrol.","Demonstrasi mengajar 10-15 menit, peer review, video analisis diri sendiri.","Microteaching berseri, refleksi video, rubrik peer assessment.","high",4,"praktik","Ini lab untuk semua yang lo pelajari di strategi pembelajaran — tapi versi intensif. Rekam diri sendiri dan analisis: itu adalah salah satu cara belajar paling efektif yang ada."],
+  [6,"PTP6241","Web Pembelajaran","2 SKS","Pengembangan konten pembelajaran berbasis web: HTML/CSS dasar, CMS, dan authoring tools untuk e-learning berbasis browser.","Build halaman web pembelajaran, integrasi multimedia, UX untuk e-learning.","Produksi web course, responsive design, usability testing.","high",5,"digital","Dengan DKV background lo, ini adalah MK yang hasilnya langsung bisa jadi portofolio digital. Web pembelajaran yang lo build di sini bisa langsung di-host dan dishare."],
+  [6,"PTP6342","Pengembangan Multimedia Pembelajaran Lanjut","3 SKS","Advanced multimedia: interaktivitas kompleks, branching scenarios, simulasi, dan integrasi AI dalam konten pembelajaran.","Produksi multimedia interaktif lanjutan dengan tools profesional.","Project multimedia skala penuh, dokumentasi pengembangan, evaluasi user.","high",5,"creative","3 SKS — ini adalah capstone creative lo. After Effects + Moho + AI art + semua yang lo pelajari di sem sebelumnya converge di sini. Ini adalah MK yang paling worth dikerjain maksimal."],
+  [6,"PTP6243","Presenter Pembelajaran","2 SKS","Teknik presentasi instruksional: public speaking, visual storytelling, dan facilitation skills untuk konteks pendidikan dan pelatihan.","Praktik presentasi, video feedback, teknik engagement audiens.","Presentasi instruksional, facilitation simulation, peer review.","low",3,"praktik","Ini akan terasa uncomfortable untuk INTJ introvert — tapi justru itu kenapa penting. Presenter yang baik adalah skill yang akan lo butuhkan saat pitching platform atau training client."],
+  [6,"PTP6244","Animasi Pembelajaran","2 SKS","Produksi animasi untuk keperluan instruksional: motion graphics, character animation, dan explainer video menggunakan tools digital.","Produksi animasi dari script sampai render final.","Animasi eksplanatif, motion graphic, character animation pendek.","high",5,"creative","INI. Moho + After Effects skill lo finally punya rumah akademik yang legitimate. Ini bukan MK yang bisa diremehkan — ini adalah convergence point antara passion dan kompetensi profesional lo."],
+  [6,"PTP6245","Desain Komunikasi Visual Pembelajaran","2 SKS","Prinsip DKV dalam konteks instruksional: branding educational content, visual identity, dan sistem visual untuk program pembelajaran.","Develop visual identity untuk program atau platform pembelajaran.","Visual identity system, style guide, implementasi dalam multiple media.","high",5,"creative","Background DKV lo bukan cuma berguna — ini adalah expertise lo. Orang lain di kelas ini belajar dari nol. Lo datang dengan pengalaman nyata. Jadikan ini anchor portofolio yang paling polished."],
+  [6,"PTP6346","Pengembangan dan Evaluasi Sistem Instruksional","3 SKS","Pengembangan sistem instruksional skala besar: program pelatihan komprehensif, evaluasi dampak, dan continuous improvement.","Develop dan evaluasi sistem instruksional end-to-end untuk organisasi.","Sistem instruksional lengkap, evaluasi Kirkpatrick level 1-4, laporan dampak.","high",4,"sistem","3 SKS — ini adalah instructional design dalam skala yang paling realistic dengan dunia kerja. Kirkpatrick level 4 (results) adalah yang paling jarang diukur tapi paling valuable. Pelajari ini serius."],
+  [6,"PTP6247","Pengembangan dan Evaluasi Sistem Pelatihan","2 SKS","Perancangan dan evaluasi program pelatihan organisasi: dari TNA sampai ROI analysis.","Develop training system untuk konteks korporat atau organisasi non-profit.","Training system document, evaluasi ROI, rekomendasi perbaikan.","high",4,"sistem","ROI analysis untuk training adalah skill langka yang banyak dicari perusahaan. Kalau lo bisa tunjukkan bahwa training yang lo desain menghasilkan return yang terukur, itu adalah diferensiasi yang kuat."],
+  [6,"PTP6248","Mobile Learning","2 SKS","Desain dan pengembangan konten pembelajaran untuk platform mobile: UX mobile, microlearning, dan push notification strategy.","Develop mobile learning content, prototype app learning, UX testing.","Mobile learning prototype, usability report, design iteration.","high",5,"digital","Mobile-first adalah realitas — lebih dari 70% akses internet Indonesia via smartphone. Ini adalah MK yang paling aligned dengan tren platform digital lo. Pelajari mobile UX patterns dari sekarang."],
+  [6,"PTP6349","Teknologi Penyiaran Edukatif","3 SKS","Produksi konten edukatif untuk platform penyiaran: YouTube, podcast, streaming, dan social media sebagai medium pembelajaran.","Produksi konten penyiaran edukatif multi-platform.","Konten YouTube atau podcast seri, analytics review, audience strategy.","high",5,"digital","Ini adalah bridge antara akademik dan YouTube channel lo yang masih pending. 3 SKS artinya lo harus produce konten secara serius. Anggap ini sebagai momentum untuk finally eksekusi channel yang sudah lo rencanakan."]
+];
+
+const DATA=RAW.map(r=>{
+  return {sem:r[0],code:r[1],name:r[2],sks:r[3],def:r[4],isi:r[5],tugas:r[6],fit:r[7],stars:r[8],cat:r[9],verdict:r[10]};
+});
+
+function stars(n){let s='';for(let i=1;i<=5;i++)s+=`<span class="${i<=n?'filled':''}">★</span>`;return s;}
+function fitTag(f){
+  if(f==='high')return'<span class="tag fit-high">↑ High-fit INTJ</span>';
+  if(f==='mid')return'<span class="tag fit-mid">○ Mid-fit</span>';
+  return'<span class="tag fit-low">⚠ Perlu Prep</span>';
+}
+function catTag(c){
+  const m={creative:'<span class="tag cat-creative">◈ Creative</span>',digital:'<span class="tag cat-digital">◯ Digital</span>',riset:'<span class="tag cat-riset">◅ Riset</span>',teoritis:'<span class="tag">Teoritis</span>',sistem:'<span class="tag">Sistem</span>',media:'<span class="tag">Media</span>',praktik:'<span class="tag">Praktikum</span>',wajib:'<span class="tag">MK Wajib</span>'};
+  return m[c]||'';
+}
+function buildActions(code){
+  const list=TUGAS[code];
+  const driveUrl=DRIVE[code];
+  if(!list&&!driveUrl)return'';
+  let btns='';
+  if(list){
+    btns=list.map((t,i)=>`<button class="tugas-btn" onclick="openModal('${code}',${i},event)">▶ Tugas ${i+1}: ${t.nama.split(':')[0].substring(0,28)}${t.nama.split(':')[0].length>28?'&hellip;':''}</button>`).join('');
+  }
+  const driveBtn=driveUrl?`<a class="drive-btn" href="${driveUrl}" target="_blank" rel="noopener">↗ GDrive</a>`:'';
+  return`<div class="action-row"><span class="action-label">Dummy &rarr;</span>${btns}${driveBtn}</div>`;
+}
+
+function render(){
+  const cont=document.getElementById('content');
+  let html='';let cur=null;
+  DATA.forEach((mk,i)=>{
+    if(mk.sem!==cur){cur=mk.sem;html+=`<div class="sem-label" data-sl="${mk.sem}">&mdash; Semester ${mk.sem}</div>`;}
+    html+=`<div class="card" data-sem="${mk.sem}" data-fit="${mk.fit}" data-cat="${mk.cat}" id="c${i}">
+<div class="card-header" onclick="toggle(${i})">
+<div><div class="mk-code">${mk.code} &middot; ${mk.sks}</div><div class="mk-name">${mk.name}</div><div class="tags">${fitTag(mk.fit)}${catTag(mk.cat)}</div></div>
+<div class="stars-block"><div class="stars">${stars(mk.stars)}</div><div class="sks-badge">intelektual rating</div><div class="toggle-icon" id="ti${i}">+ lihat</div></div>
+</div>
+<div class="card-body" id="b${i}">
+<div><div class="body-section"><div class="section-label">Definisi &amp; Isi MK</div><div class="section-text">${mk.def}</div></div><div class="body-section"><div class="section-label">Ngapain di kelas?</div><div class="section-text">${mk.isi}</div></div></div>
+<div><div class="body-section"><div class="section-label">Tugas Khas (Real)</div><div class="section-text">${mk.tugas}</div></div></div>
+<div class="verdict-block"><div class="verdict-label">&mdash; Penilaian &amp; Fit</div><div class="verdict-text">${mk.verdict}</div></div>
+${buildActions(mk.code)}
+</div></div>`;
+  });
+  cont.innerHTML=html;
+}
+
+// toggle replaced by animation engine below
+
+function filterCards(type,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{
+    let show=false;
+    if(type==='all')show=true;
+    else if('123456'.includes(type)&&type.length===1)show=c.dataset.sem===type;
+    else if(type==='high')show=c.dataset.fit==='high';
+    else if(type==='low')show=c.dataset.fit==='low';
+    else show=c.dataset.cat===type;
+    c.classList.toggle('hidden',!show);
+  });
+  document.querySelectorAll('[data-sl]').forEach(l=>{
+    const sem=l.dataset.sl;
+    const any=[...document.querySelectorAll(`.card[data-sem="${sem}"]`)].some(c=>!c.classList.contains('hidden'));
+    l.style.display=any?'flex':'none';
+  });
+  if(typeof animateFilteredCards==='function') animateFilteredCards();
+}
+
+function openModal(code,idx,e){
+  e.stopPropagation();
+  const list=TUGAS[code];if(!list)return;
+  const mk=DATA.find(d=>d.code===code);
+  const t=list[idx];
+  document.getElementById('modal-code').textContent=code+' · '+mk.sks;
+  document.getElementById('modal-name').textContent=mk.name;
+  document.getElementById('modal-tugas-title').textContent='— Dummy Tugas '+(idx+1)+' dari '+list.length;
+  const tc={'esai':'type-esai','produksi':'type-produksi','proposal':'type-proposal','analisis':'type-analisis','praktik':'type-praktik'}[t.type]||'';
+  const outline=t.outline.map(o=>`<li>${o}</li>`).join('');
+  document.getElementById('modal-body').innerHTML=`
+<div class="tugas-num">Tugas ${idx+1} / ${list.length}</div>
+<div class="tugas-name">${t.nama}</div>
+<div class="tugas-meta-row"><span class="tugas-meta ${tc}">${t.typeLabel}</span><span class="tugas-meta">${t.bobot}</span></div>
+<div class="detail-label">Konteks Real</div><div class="detail-text">${t.konteks}</div>
+<div class="detail-label">Instruksi Dummy</div><div class="detail-text">${t.instruksi}</div>
+<div class="detail-label">Outline / Struktur</div><ul class="tugas-outline">${outline}</ul>`;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');document.body.style.overflow='';}
+function closeModalOutside(e){if(e.target===document.getElementById('modal-overlay'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// ── ANIMATION ENGINE ──────────────────────────────────────────
+
+// 1. Card entrance via IntersectionObserver
+function initCardObserver() {
+  const cards = document.querySelectorAll('.card');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  cards.forEach((c, i) => {
+    c.style.transitionDelay = Math.min(i * 0.04, 0.3) + 's';
+    io.observe(c);
+  });
+}
+
+// 2. Filter re-animation helper (called from filterCards after DOM update)
+function animateFilteredCards() {
+  const visible = document.querySelectorAll('.card:not(.hidden)');
+  visible.forEach((c, i) => {
+    c.classList.remove('filter-enter', 'visible');
+    void c.offsetWidth;
+    c.style.animationDelay = Math.min(i * 0.035, 0.25) + 's';
+    c.classList.add('filter-enter', 'visible');
+  });
+}
+
+// 3. Smooth toggle (replaces original)
+function toggle(i) {
+  const body = document.getElementById('b' + i);
+  const ti   = document.getElementById('ti' + i);
+  if (body._busy) return;
+  const isOpen = body._open || false;
+
+  if (isOpen) {
+    body._busy = true;
+    const h = body.scrollHeight;
+    body.style.transition = 'none';
+    body.style.maxHeight = h + 'px';
+    body.style.overflow = 'hidden';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      body.style.transition = 'max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.28s ease, padding 0.32s ease';
+      body.style.maxHeight = '0px';
+      body.style.opacity = '0';
+      body.style.paddingTop = '0px';
+      body.style.paddingBottom = '0px';
+    }));
+    setTimeout(() => {
+      body.style.display = 'none';
+      body.style.cssText = '';
+      body.classList.remove('open');
+      body._open = false;
+      body._busy = false;
+    }, 420);
+    ti.innerHTML = '+ lihat';
+  } else {
+    body._busy = true;
+    body.style.cssText = '';
+    body.style.display = 'grid';
+    body.style.overflow = 'hidden';
+    body.style.maxHeight = '0px';
+    body.style.opacity = '0';
+    body.style.paddingTop = '0px';
+    body.style.paddingBottom = '0px';
+    body.classList.add('open');
+    const h = body.scrollHeight;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      body.style.transition = 'max-height 0.5s cubic-bezier(0.16,1,0.3,1), opacity 0.35s ease, padding 0.35s ease';
+      body.style.maxHeight = h + 'px';
+      body.style.opacity = '1';
+      body.style.paddingTop = '1.25rem';
+      body.style.paddingBottom = '1.25rem';
+    }));
+    setTimeout(() => {
+      body.style.maxHeight = 'none';
+      body.style.overflow = 'visible';
+      body._open = true;
+      body._busy = false;
+    }, 520);
+    ti.innerHTML = '&minus; tutup';
+  }
+}
+
+// 4. Stat number count-up
+function countUp(el, target, duration) {
+  const start = performance.now();
+  const isFloat = target !== Math.floor(target);
+  const req = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = Math.round(eased * target);
+    el.textContent = val + (el.dataset.suffix || '');
+    if (progress < 1) requestAnimationFrame(req);
+  };
+  requestAnimationFrame(req);
+}
+
+function initCountUp() {
+  const nums = document.querySelectorAll('.stat-num');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const target = parseInt(e.target.textContent);
+        if (!isNaN(target)) countUp(e.target, target, 900);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  nums.forEach(n => io.observe(n));
+}
+
+// 5. Footer reveal
+function initFooter() {
+  const footer = document.querySelector('.footer-manifesto');
+  if (!footer) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { footer.classList.add('visible'); io.unobserve(footer); }
+    });
+  }, { threshold: 0.3 });
+  io.observe(footer);
+}
+
+// 6. Sem label stagger on load
+function initSemLabels() {
+  document.querySelectorAll('.sem-label').forEach((l, i) => {
+    l.style.animationDelay = (1.3 + i * 0.06) + 's';
+  });
+}
+
+
+
+
+
+// ── INIT (runs after ALL functions defined) ───────────────────
+render();
+requestAnimationFrame(function() {
+  setTimeout(function() {
+    initCardObserver();
+    initCountUp();
+    initFooter();
+    initSemLabels();
+  }, 80);
+});
+</script>
+
+</body>
+</html>
